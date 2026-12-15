@@ -1,0 +1,310 @@
+\documentclass[10pt,conference,compsocconf]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\usepackage[table]{xcolor}
+\graphicspath{{../figures/}}
+
+% TODO markers for the team: remove before submitting
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\begin{document}
+
+\title{Stable but Not About Colour:\\
+Searching for Groups in Colour Working Memory}
+
+\author{
+  Kilian Schaffhauser, Mattia Bertossa, Eleonora Kazda\\
+  \textit{kilian.schaffhauser@epfl.ch, mattia.bertossa@epfl.ch, eleonora.kazda@epfl.ch}\\
+  \textit{Hosting lab: \todo{lab name}, EPFL}
+}
+
+\maketitle
+
+\begin{abstract}
+When people pick a remembered colour on a colour wheel, their errors depend on the colour. We ask whether the 649 adults
+of the CAM-CAN working-memory task form groups that respond differently to specific colours. We compare 16{,}140
+clusterings (222 representations of the error curves, 8 methods, 2 to 6 clusters) and keep only those that survive five
+checks against noise. No grouping by colour bias survives: people change group when their own trials are resampled. The
+only stable split has two clusters and separates better from worse overall memory. One number per person, the mean
+error, gives almost the same groups, and the clusters are a cut through a continuum. What the data do show is a pattern
+that people share: answers are pulled towards four colours, by up to \ang{15} on average, and people differ in how
+strong this pull is.
+\end{abstract}
+
+\section{Introduction}
+
+In a continuous-report task a colour is shown on a \ang{360} wheel, and the participant picks it again from memory. The
+errors are not the same for all colours. Answers are pulled towards some hues (\emph{bias}), and some hues are
+remembered less precisely (\emph{imprecision}). This \emph{anisotropy} has been explained with colour
+categories~\cite{bae2015}, usually for the average person. We ask whether there are
+\textbf{groups of people who respond differently to specific colours}. If there are, one model of colour memory does not
+fit everyone, and averages hide real differences.
+
+Clustering can easily give a wrong answer here, for three reasons. (1)~Every clustering method returns clusters, even
+for data without any. (2)~Each person has only 224 trials, so an error curve is noisy, and a group can consist of people
+with similar noise. (3)~People differ a lot in \emph{overall} memory, so a clustering can find ``good vs bad memory''
+and look like a success. There is also no true grouping to compare with, so we cannot measure accuracy.
+
+We therefore follow Hennig's strategy~\cite{hennig2015}: fix the aim first, compare many reasonable choices, and judge
+them on several criteria. Our contributions are
+\begin{itemize}
+\item a grid over data cleaning, colour bins, features, distances and methods, so that no result depends on one choice;
+\item a \textbf{trial-resampling check} next to the usual bootstrap over people. It asks whether a person stays in their
+      group when their own noise is drawn again (problem 2);
+\item a \textbf{one-number baseline} that shows how much of a clustering is only overall memory (problem 3).
+\end{itemize}
+
+\section{Data}
+\label{sec:data}
+
+We use the colour task of CAM-CAN~\cite{shafto2014}: 649 participants with 224 trials each. For each trial we have the
+target hue and the signed error, wrapped to $[-\ang{180},\ang{180})$. The errors form a peak around 0 on a flat floor.
+The floor comes from trials where the person forgot the colour and guessed~\cite{zhang2008}. We compare two versions of
+the data: \textbf{raw} keeps all trials, and \textbf{cleaned} drops the 9.4\% of trials with $|\text{error}|>\ang{90}$.
+This share varies between people (median 8\%, maximum 39\%).
+
+On raw data a person's mean $|\text{error}|$ correlates 0.97 with their share of such trials, so it mostly measures
+guessing. On cleaned data the correlation is 0.78. Cleaning therefore separates guessing and precision only in part.
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{From trials to one curve per person}
+We summarise each person's errors over the wheel in 28 ways: 12 sets of equal bins (4, 6--12, 14, 16, 18, 20), each also
+moved by half a bin; overlapping \ang{45} windows every \ang{15}; two sets of bins with edges at the attractors (4 bins,
+or 8 with the midpoints); and a least-squares fit with 3 Fourier harmonics. \emph{Attractors} are the colours where the
+median error of all people goes from positive to negative.
+
+We use four features, which define three aims: the median signed error (aim \textbf{colour bias}), the mean
+$|\text{error}|$ or the SD (aim \textbf{precision}), and bias with mean $|\text{error}|$ (aim \textbf{both}, each block
+scaled to the same total variance). With 2 data versions this gives 222 representations (the Fourier fit has no SD). We
+do not standardise bins, because that would amplify noisy ones. Bins are multiplied by $\sqrt{\text{width}}$ (as a share of the wheel), so the
+Euclidean distance is the RMS difference between two curves. Empty bins get the population median.
+
+\textbf{Do the curves describe a person?} We build one profile from odd and one from even trials. The \emph{self-rank}
+is the share of other people whose even profile is closer to a person's odd profile than their own (0 is perfect, 0.5
+is chance). We planned to drop representations above 0.40, but all are below it (0.17--0.39).
+
+\subsection{Clustering}
+On the features we use K-means, Ward and Gaussian mixtures (GMM; full, tied, diagonal or spherical covariance, chosen by
+BIC). On Euclidean, Manhattan and correlation distances (correlation only for single features) we use
+PAM~\cite{kaufman1990}, average and complete linkage, spectral clustering~\cite{luxburg2007} (Gaussian kernel, width =
+median distance) and HDBSCAN~\cite{campello2013} (minimum cluster size 5\% of the people). The number of clusters is
+$K=2$--6. The GMM can also choose $K=1$, and HDBSCAN chooses $K$ itself. We use scikit-learn~\cite{pedregosa2011} and
+our own PAM.
+
+\subsection{Selection in two stages}
+\textbf{Stage 1} scores all 16{,}140 runs by average silhouette width (ASW)~\cite{rousseeuw1987}, a separation index,
+and the \emph{null gain}: the ASW minus the ASW of the same method on one Gaussian cloud with the same mean and
+covariance (3 samples). For each data version, aim and method we shortlist the 3 configurations with the best average rank on
+these scores and the self-rank. They need a positive null gain, at least 5\% of the people in each cluster and at most
+50\% noise. This leaves 117.
+
+\textbf{Stage 2} keeps a configuration only if
+\begin{enumerate}
+\item its ASW beats 99 Gaussian clouds ($p\le0.05$);
+\item every cluster returns when \emph{people} are resampled (clusterboot~\cite{hennig2007}, Jaccard $\ge0.75$, 50 samples);
+\item people keep their cluster when their own \emph{trials} are resampled (mean adjusted Rand index,
+      ARI~\cite{hubert1985}, $\ge0.5$, 20 samples);
+\item nearby bins and another method agree (median ARI $\ge0.5$);
+\item every cluster has at least 5\% of the people.
+\end{enumerate}
+An ARI of 1 means the same groups and 0 means chance. The Jaccard threshold is Hennig's; the ARI thresholds are our
+choice. Within each aim, the configurations that pass are ranked by their average rank over seven scores.
+
+\subsection{Baselines and a held-out check}
+The \textbf{one-number baseline} ignores colour: K-means with $K=2$ on each person's mean $|\text{error}|$. The
+\textbf{standard} setting is what one would do without a grid: K-means with $K=2$ on 8 equal bins. For these
+and for the best configurations we also compute the \textbf{odd/even ARI}: we cluster odd and even trials separately
+and compare the groups. This check is not used for selection. It is stricter, because the halves share no
+trials and have only 112 each.
+
+All random steps use seed 2015. The notebook \texttt{clustering\_pipeline\_rewritten.ipynb} reproduces all
+numbers and figures in about 8 minutes on a laptop.
+
+\section{Results}
+
+\begin{table}[t]
+\centering
+\caption{From the one-number baseline to the best of the grid (all $K=2$). Jaccard: people resampled. Trial: ARI with
+trials resampled. O/E: odd/even ARI (not used for selection). Pass: all five filters.}
+\label{tab:steps}
+\setlength{\tabcolsep}{3.5pt}
+\footnotesize
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+ & Data & $p$ & Jaccard & Trial & O/E & Pass\\
+\midrule
+\multicolumn{7}{@{}l}{\emph{One number (mean $|\text{error}|$)}}\\
+K-means & raw & -- & -- & 0.70 & 0.40 & --\\
+ & cleaned & -- & -- & 0.57 & 0.26 & --\\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Standard (K-means, 8 equal bins)}}\\
+Precision & raw & 0.01 & 0.97 & 0.71 & 0.40 & yes\\
+ & cleaned & 0.01 & 0.91 & 0.58 & 0.28 & yes\\
+Colour bias & raw & 0.15 & 0.89 & 0.36 & 0.10 & no\\
+ & cleaned & 0.28 & 0.93 & 0.40 & 0.14 & no\\
+Both & raw & 0.01 & 0.97 & 0.70 & 0.39 & yes\\
+ & cleaned & 0.01 & 0.86 & 0.48 & 0.26 & no\\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Best of the grid}}\\
+Precision (spectral, & raw & 0.01 & 0.96 & \textbf{0.72} & \textbf{0.47} & yes\\
+\quad windows) & cleaned & 0.01 & 0.95 & \textbf{0.59} & \textbf{0.33} & yes\\
+Colour bias (GMM, & raw & 0.01 & 0.72 & 0.46 & 0.32 & \textbf{no}\\
+\quad 10 / 8 bins) & cleaned & 0.01 & 0.72 & 0.40 & 0.21 & \textbf{no}\\
+Both (spectral, & raw & 0.01 & 0.95 & 0.71 & 0.41 & yes\\
+\quad windows) & cleaned & 0.01 & 0.94 & 0.58 & 0.29 & yes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{selection.pdf}
+\caption{The two stability checks for all 117 shortlisted configurations. Many colour-bias clusterings (blue) survive
+resampling people (right of the vertical line), but none survives resampling trials (above the horizontal line).}
+\label{fig:selection}
+\end{figure}
+
+\subsection{No stable groups by colour bias}
+Of the 117 configurations 24 pass: 13 for precision, 11 for both and \textbf{none of the 40 for colour bias}.
+Figure~\ref{fig:selection} shows why. 14 of the 40 bias clusterings pass the usual bootstrap over people, so this check
+alone would have suggested stable groups. But none passes the trial check (best ARI 0.46), and only 2 pass
+the check with nearby choices. These groups are mostly noise in people's own trials.
+
+A higher score does not help either. Among the shortlisted configurations, none of the 12 with the largest null gain
+and none of the 10 with the largest ASW passes. They are mostly GMM or linkage splits that cut off a small group.
+
+\subsection{The stable split is overall memory}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{winner_cleaned.pdf}
+\caption{The two clusters on cleaned data (precision, sliding windows, spectral clustering), in \ang{10} bins. The
+strip at the bottom shows the target colour. The worse-memory cluster (orange) has larger errors and guesses more for
+every colour, and both clusters have their peaks at about the same colours.}
+\label{fig:winner}
+\end{figure*}
+
+All 24 configurations that pass have $K=2$, and 22 of them use K-means or spectral clustering. The best one on cleaned data gives a
+group of 418 people with better memory and one of 231 with worse memory (median person: mean $|\text{error}|$ \ang{21} vs
+\ang{26}, 6\% vs 13\% of trials above \ang{90}). The split barely depends on the bins: with the same method, the other 27 binnings
+agree with an ARI of 0.76--0.93 (raw: 0.91--1.00).
+
+But it is not about specific colours. The worse group is worse for every colour, and the curves have about the same shape
+(Fig.~\ref{fig:winner}). Two comparisons confirm this:
+\begin{itemize}
+\item \textbf{One number gives nearly the same groups.} If we cut people at one value of the mean $|\text{error}|$, with
+      the same group sizes, the ARI with the winner is 0.96 on raw and 0.83 on cleaned data.
+\item \textbf{The grid adds little} (Table~\ref{tab:steps}). For precision, the trial ARI goes from 0.70 to 0.72 on raw
+      and from 0.57 to 0.59 on cleaned data. The odd/even ARI gains a bit more (0.40 to 0.47, and 0.26 to 0.33).
+\end{itemize}
+
+Adding the bias to the precision features does not change this: on raw data the two winners agree with an ARI of 0.84.
+
+\textbf{Cleaning changes what the split means.} The raw winner is close to a cut on the guess rate (ARI 0.83) and the
+cleaned winner is not (0.34). The two winners agree only moderately (0.46). So raw data sort people by how often they
+forget, and cleaned data by how precisely they remember.
+
+\subsection{Two groups or a continuum?}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{winner_cleaned_map.pdf}
+\caption{Are the two clusters separate? Same clusters as in Fig.~\ref{fig:winner}. Left: silhouette width of each person (dashed:
+mean); values near 0 mean that a person is close to the border. Middle: all pairwise distances (dark = similar); the
+blocks are faint. Right: in a 2-D map the two clusters touch, with no gap between them.}
+\label{fig:map}
+\end{figure*}
+
+The winners beat the Gaussian cloud, but silhouettes are modest (ASW 0.36 raw, 0.23 cleaned), and the distances show one
+cloud without a gap (Fig.~\ref{fig:map}). HDBSCAN finds no
+dense groups in any of its 610 runs. For the sliding windows, where one Gaussian can model the correlated
+errors, BIC prefers $K=1$ for all precision and combined features. For other bins BIC often prefers 3 to 5 components,
+which we read as a fit to skewed data, since these splits are not stable. So the two clusters are a repeatable cut
+through a continuum, not two types of people.
+
+\subsection{What people share}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{wheel.pdf}
+\caption{The shared pattern (cleaned trials). Left: arrows go from each target colour to where answers land (median,
+Gaussian smoothing with SD \ang{10}); they meet at the attractors (filled triangles) and move apart at the open triangles. The
+grey shape is the mean $|\text{error}|$. Right: the quarter of people with the strongest and the weakest pull, chosen
+with odd trials and drawn with even trials.}
+\label{fig:wheel}
+\end{figure*}
+
+The pattern of the whole population is clear (Fig.~\ref{fig:wheel}). There are four attractors, at about \ang{60},
+\ang{148}, \ang{231} and \ang{349}, and the largest pull is \ang{15}. The mean $|\text{error}|$ goes from \ang{16} around
+yellow-brown to \ang{30} around blue-green.
+
+People differ in the \emph{strength} of the pull. We measure it as the slope of a person's bias curve on the population
+curve (8 bins). The strongest quarter is pulled by up to \ang{19} and the weakest by up to \ang{11}, in trials that were not used to choose
+them, towards nearly the same colours (at most \ang{12} apart). The strength is partly a stable trait ($r=0.36$ between
+odd and even trials) and only weakly related to the overall error ($r=0.21$).
+
+\section{Discussion}
+Our answer to the question is mostly negative, and the checks are what make it useful. With a bootstrap over people
+alone, or with the best silhouette, we would have reported groups that are noise. With stability alone, we would have
+reported ``two types of people'', although one number per person explains them. We recommend both the trial check and the
+one-number baseline for any clustering of people who are each measured with few trials.
+
+\textbf{Limitations.} (1)~Our precision features contain the person's overall level, and this level decides the split. The
+gap between the two clusters is not equal for all colours (\ang{1}--\ang{11} on cleaned data). We did not cluster
+imprecision with the level removed, so we cannot rule out groups that are less precise only for certain colours. (2)~``No stable groups''
+does not mean that everyone has the same bias. With 224 trials per person, small or rare groups can stay hidden. (3)~The
+\ang{90} cut is crude, because a random answer is within \ang{90} half of the time. A mixture of memory and
+guesses~\cite{zhang2008} would separate them better. (4)~One Gaussian is an easy null model for skewed data. (5)~We
+have no age or other information about the people. Age would be the first thing to compare with the memory split.
+
+\section{Conclusion}
+We looked for groups of people with their own colour anisotropy and found none that are stable. The only stable clusters
+separate better from worse memory, and a single number does nearly the same. People share one pattern with four
+attractor colours and differ in how strongly they follow it. For this data, continuous measures of memory quality and
+pull strength describe people better than groups.
+
+\clearpage
+\section*{Ethical risks}
+We did not identify an ethical risk in this project. We looked at who could be affected and what could go wrong for them.
+
+\textbf{Who we considered.} (1)~The \emph{CAM-CAN participants}, who did the colour task and whose answers we analyse.
+(2)~The \emph{researchers} of the hosting lab, who may use our results. (3)~Indirectly, \emph{people outside the study},
+who could be affected if our groups were used to judge others. We also considered the \emph{environment}.
+
+\textbf{How we ruled out risks.} \emph{Privacy:} the data contain only a subject number, a trial number, the target colour
+and the response (or its error). There is no name, age, sex, health or other personal information, so nobody can be
+identified from the data we use. The participants volunteered for a published study~\cite{shafto2014}, and we collected no new
+data. \emph{Unfair treatment:} our groups describe errors in one colour task. We use no personal attribute, so the method
+cannot treat people differently because of one. We also measured whether the groups could be used to judge a person, and
+they could not: when we cluster odd and even trials separately, the labels agree only in part (ARI 0.47 on raw and 0.33 on
+cleaned data, where 1 is perfect), and there is no gap between the groups. We therefore present them as a summary of the
+population and not as types of people. No decision is based on them, and no participant receives a label.
+\emph{Wrong conclusions:} researchers could be misled by groups that are only noise. This is a scientific risk more than
+an ethical one, and our stability checks are designed to prevent it. \emph{Environment:} the full analysis runs in
+about 8 minutes on a laptop, so its energy use is negligible.
+
+This assessment holds for the data and the use described here. It should be repeated if the groups are ever linked to
+personal information, such as age or health.
+\todo{Check that the CAM-CAN data-use terms allow the CSV in the GitHub repository.}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\appendix[Use of AI tools]
+\todo{Each team member: check this text and add your own use of AI tools, also for the first version of the notebook.}
+We used Claude (Anthropic) through Claude Code on the final notebook and the report. It
+(i) reviewed the notebook and corrected numbers in the text that no longer matched the outputs;
+(ii) added the one-number baseline, the comparison table with the odd/even check and the selection figure, and rewrote
+the colour-wheel figure;
+(iii) reran the notebook; and
+(iv) drafted this report and the ReadMe from its outputs.
+\todo{Say who checked the code, the numbers and the text, and how.} We are responsible for all content.
+
+\end{document}
