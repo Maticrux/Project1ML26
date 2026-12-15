@@ -1,0 +1,327 @@
+\documentclass[10pt,conference,compsocconf]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\usepackage[table]{xcolor}
+
+% TODO markers for the team: remove before submitting
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\begin{document}
+
+\title{Same Colour Categories, Different Strength:\\
+Searching for Anisotropy Groups in Colour Working Memory}
+
+\author{
+  Kilian Schaffhauser, Mattia Bertossa, Eleonora \todo{surname}\\
+  \textit{kilian.schaffhauser@epfl.ch, mattia.bertossa@epfl.ch, \todo{email}}\\
+  \textit{Hosting lab: \todo{lab name}, EPFL}
+}
+
+\maketitle
+
+\begin{abstract}
+When people remember a colour, their answer is pulled towards a few typical hues. We asked whether the 649 adults
+of the CAM-CAN colour working-memory task form \emph{groups} with different patterns of this anisotropy. We built
+16{,}140 clustering pipelines (222 representations of the error curves, 8 algorithms, 3 distances, $K=2$--6) and
+selected among them with checks that separate real groups from a cut through a continuum: a Gaussian null model,
+bootstrap stability, resampling of each person's trials, and robustness to nearby choices. The only stable
+partition splits people by overall memory quality. It passes every check but is almost identical to cutting one
+number (ARI $0.96$ with a cut on mean absolute error). No colour-bias clustering passes. With trials weighted by
+a memory-vs-guess model we show why: everyone shares the same four attractor colours, and people differ
+\emph{continuously} in how strongly they are pulled towards them and, by about \ang{8}, in where each attractor
+sits. Per-person permutation tests show that almost every participant (93\%) has measurable anisotropy, stable over
+the session, but it varies continuously and forms no groups.
+\end{abstract}
+
+\section{Introduction}
+
+In a continuous-report task a colour is shown on a \ang{360} colour wheel and the participant picks it again after
+a short delay. The errors are not the same everywhere on the wheel: answers are pulled towards some hues
+(\emph{attractors}) and pushed away from others, and some hues are remembered less precisely. This
+\emph{anisotropy} is usually explained by colour categories that help memory~\cite{bae2015}. Most studies
+describe the average participant. The question from the hosting lab is whether people differ in a few typical ways,
+i.e.\ whether there are \textbf{groups of participants with a specific anisotropy pattern}. If such groups exist,
+they would point to different memory strategies; if not, models of colour memory can use one shared pattern with
+individual parameters.
+
+Two things must be kept apart. \emph{Overall performance} is how accurately someone reproduces colours on average;
+\emph{anisotropy} is how their bias and precision change with the colour. Two people can have the same average error
+and very different anisotropy, and a clustering can easily be dominated by the first. We therefore treat clusters that
+reflect overall performance as a \emph{control}, not as the answer. Also, the task measures colours reproduced from
+memory, so by anisotropy we mean colour-dependent response patterns in a working-memory task; they could come from
+perception, memory, categories or the response, which this data cannot tell apart.
+
+Clustering this data is easy to get wrong: every method returns clusters, even on data without any. Each person has only 224 trials spread over 360 hues, so individual error curves are noisy. And people also
+forget the colour on some trials and guess, which adds large errors that hide the pattern. We therefore follow
+Hennig's strategy~\cite{hennig2015}: tie every choice to the aim, try many representations and methods, and
+select with several criteria instead of one index. Our contributions are:
+(i) a systematic grid of pipelines with a two-stage evaluation (Sec.~\ref{sec:methods});
+(ii) a comparison with simple baselines that shows what each step adds (Table~\ref{tab:baselines});
+(iii) anisotropy-specific analyses with guesses down-weighted, which explain \emph{why} no anisotropy groups are
+found (Sec.~\ref{sec:aniso}).
+
+\section{Data and preprocessing}
+\label{sec:data}
+
+We use the colour working-memory task of CAM-CAN~\cite{shafto2014}: 649 participants, 224 trials each. For every
+trial we have the target hue and the error (response minus target), wrapped to $[-\pi,\pi)$.
+
+\textbf{Raw vs cleaned.} We call a trial a guess if $|\text{error}|>\ang{90}$. The \emph{cleaned} data drop these
+trials (90.6\% of trials kept; median 8\% removed per person, at most 39\%); the \emph{raw} data keep them. On raw
+data a person's mean $|\text{error}|$ correlates 0.97 with their share of guesses, on cleaned data still 0.78. Both
+versions are analysed, because they answer different questions (how often people forget vs.\ how precisely they
+remember).
+
+\textbf{Memory-vs-guess weights.} A fixed cut is blunt: a random click lands within \ang{90} of the target half of
+the time. For the anisotropy analyses we therefore fit, per person and by EM, the standard mixture of a von Mises
+(memory) and a uniform distribution (guess)~\cite{zhang2008}. Median guess rate is 18\% and memory SD \ang{23}. A
+trial becomes more likely a guess than a memory beyond about \ang{63}, so the \ang{90} cut keeps about half the
+guesses. Each trial is then weighted by its probability of being a memory, $w=P(\text{memory}\mid\text{error})$.
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Representations}
+Each person is summarised by an error curve over the wheel. \textbf{Binnings (28):} 12 sets of equal bins
+(4--20 bins, \ang{90} to \ang{18} wide), each also shifted by half a bin (bin edges are arbitrary, so a result
+that changes with the shift is not about the people); 24 overlapping sliding windows (\ang{45} wide, every
+\ang{15}); two binnings at the attractor colours (4 bins between attractors, 8 bins splitting each side of an
+attractor); and a bin-free least-squares fit with 3 Fourier harmonics. \textbf{Features (4):} median signed error
+per bin (\emph{bias}, aim ``colour bias''), mean $|\text{error}|$ and SD of the error (\emph{abs}, \emph{sd}, aim
+``precision''), and \emph{bias+abs} (aim ``both''; each block scaled to the same total variance). Each bin is
+multiplied by $\sqrt{\text{width}}$, so the Euclidean distance between two people is the RMS distance between their
+curves for every binning. Empty cells get the population value. With 2 data versions this gives 222
+representations. As a check that a representation measures the person and not trial noise, we build it once from
+odd and once from even trials and compute the \emph{self-rank}: the share of other people closer to a person's
+odd-trial profile than their own even-trial profile (0 = perfectly identifiable, 0.5 = chance). All 222 are below
+our 0.40 limit (best 0.17, sliding windows with bias+abs).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/winner_curves.png}
+\caption{Raw-data winner (sliding windows, mean $|\text{error}|$, spectral, $K=2$): curves of the two clusters over
+the target colour. The bias curves have the same shape; the worse cluster is less precise and guesses more for
+every colour.}
+\label{fig:winner}
+\end{figure*}
+
+\subsection{Clustering methods}
+\emph{Feature-based:} K-means, Ward, and Gaussian mixtures (GMM) with $K=1$--6 and four covariance types chosen by
+BIC; GMM is the only method that can answer ``one group''. \emph{Dissimilarity-based}, with Euclidean, Manhattan and
+correlation distances: PAM~\cite{kaufman1990}, average and complete linkage, spectral clustering (Gaussian kernel,
+width = median distance)~\cite{luxburg2007}, and HDBSCAN~\cite{campello2013} (minimum cluster size 5\%). $K=2$--6.
+All with scikit-learn~\cite{pedregosa2011} and SciPy, seed 2015.
+
+\subsection{Two-stage evaluation}
+\textbf{Stage 1 (all 16{,}140 runs):} average silhouette width (ASW)~\cite{rousseeuw1987}, Hennig's separation
+index, smallest cluster share, and the \emph{null gain}: ASW minus the mean ASW of the same method on 3 datasets
+drawn from one multivariate Gaussian with the data's mean and covariance (a single cloud with the same correlations,
+i.e.\ no clusters). A run is \emph{usable} if $K\ge2$, every cluster has $\ge5\%$ of people and at most 50\% are
+noise. Per data version, aim and method we shortlist the 3 usable runs with positive null gain that have the best
+mean percentile rank of null gain, ASW, separation and self-rank (117 configurations).
+
+\textbf{Stage 2 (shortlist):} a configuration is kept only if it passes all five filters:
+\begin{enumerate}
+\item \emph{beats the null}: $p\le0.05$ against 99 Gaussian null datasets;
+\item \emph{clusterboot}~\cite{hennig2007}: Jaccard of the least stable cluster $\ge0.75$ over 50 bootstrap
+      samples of people;
+\item \emph{trial resampling}: mean ARI~\cite{hubert1985} $\ge0.5$ when each person's own trials are resampled
+      (20 times) and the clustering is redone. This is the key test for noisy profiles: it asks whether people
+      keep their cluster when their measurement noise is drawn again;
+\item \emph{size}: no cluster under 5\%;
+\item \emph{robustness}: median ARI $\ge0.5$ with nearby choices (bins shifted, one bin more/less, another method).
+\end{enumerate}
+Survivors are ranked within each aim by their mean percentile rank over all scores.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/summary_anisotropy.png}
+\caption{Anisotropy with trials weighted by $P(\text{memory})$. (A) Shared pattern: arrows go from the target
+colour to where answers land on average (lean $2\times$ exaggerated); wedges show the spread of each attractor's
+position between people ($\pm$1 true SD). (B) Strongest vs weakest 25\% of people by attractor gain: same
+attractors, different strength. (C) Attractor gain has one peak and no gaps. (D) Gain vs position of the
+\ang{350} attractor: one cloud. \todo{relabel the box in D without notebook section numbers}}
+\label{fig:aniso}
+\end{figure*}
+
+\subsection{Anisotropy analyses}
+\label{sec:aniso-methods}
+These use the $w$-weighted trials and target the pattern, not the level. \textbf{Attractor gain:} the slope of a
+person's 24-bin bias profile (own mean removed) on the group profile; 1 is an average pull, $>1$ a stronger one.
+\textbf{Attractor shifts:} around each group attractor ($\pm\ang{40}$) we slide the group bias curve by up to
+$\pm\ang{30}$ and keep the shift that fits the person best (after removing their overall rotation).
+\textbf{Clustering the colours:} we correlate the odd trials of bin $i$ with the even trials of bin $j$ across
+people (independent noise), and cluster the 24 bins into arcs. \textbf{Pipelines P0--P7w:} 14 representations
+(level-free shapes, bias with equal or learned bins, weighted Fourier fits) $\times$ K-means/Ward/GMM $\times$
+$K=2$--5 (168 candidates), scored by stability, Gaussian-null $z$, \emph{split-half replication} (ARI between
+clusterings computed from odd and from even trials, $\ge0.3$) and \emph{level} $\eta^2$ (variance of overall error
+explained by the clusters, $<0.25$, so that we find patterns and not ``better vs worse'').
+\textbf{Per-person anisotropy test:} for each person we fit a 4-harmonic curve of error against target (weighted
+least squares) and compare its strength with 1{,}000 fits after shuffling which target goes with which error; we
+test the error itself, the error minus the group curve, and the error minus the group curve scaled to the person's
+own strength (a different \emph{shape}), with Benjamini--Hochberg correction over people. \textbf{Fourier amplitude
+and phase:} the amplitude and phase of each harmonic $h=1$--4 of a person's bias curve, with their split-half
+reliability. \textbf{Session effects:} errors and the anisotropy in early, middle and late trials (75 each), and the
+consistency of each person's gain between the two halves of the session.
+
+\section{Results}
+
+\subsection{Baselines and what each step adds}
+Table~\ref{tab:baselines} runs the stage-2 checks on simple configurations. Just cutting people at the median of
+their mean $|\text{error|}$ is already fairly reproducible, and our first attempt (raw data, 7 equal bins,
+K-means) passes every filter. But it agrees with a same-size cut on raw mean $|\text{error}|$ at ARI $0.96$: it
+sorts people by how often they forget. Using colour bias instead of precision makes people switch cluster when their
+trials are redrawn (trial ARI 0.40), and even the best colour-bias configuration of the whole grid fails (0.46). The
+full grid improves the baseline only slightly (trial ARI $0.70\to0.72$, neighbour ARI $0.95\to0.97$) and gives the
+same partition.
+
+\begin{table}[t]
+\centering
+\caption{Stage-2 checks for baselines and selected configurations. Pass marks the 5 filters.
+``Cut'' = ARI with a same-size cut on raw mean $|\text{error}|$.}
+\label{tab:baselines}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Configuration & Jacc. & Trial & Neigh. & Cut & Pass\\
+ & min & ARI & ARI & ARI & \\
+\midrule
+Median cut, raw $|\text{err}|$ (no clust.) & -- & 0.66 & -- & 1.00 & --\\
+Raw, 7 bins, abs, K-means $K{=}2$ & 0.96 & 0.70 & 0.95 & 0.96 & yes\\
+\quad same on cleaned data & 0.90 & 0.54 & 0.69 & 0.47 & yes\\
+\quad same with bias & 0.93 & 0.40 & 0.23 & 0.07 & no\\
+Best bias config (raw, 10 bins, GMM) & 0.72 & 0.46 & 0.51 & 0.47 & no\\
+\midrule
+Winner, raw (windows, abs, spec.) & 0.96 & 0.72 & 0.97 & 0.96 & yes\\
+Winner, cleaned (windows, abs, spec.) & 0.95 & 0.59 & 0.83 & 0.48 & yes\\
+Best ``both'' (raw, windows, spec.) & 0.95 & 0.71 & 0.90 & 0.89 & yes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The grid}
+Gains over the Gaussian null are small everywhere (at most about 0.2 ASW). Average and complete linkage are rarely
+usable (2\% and 29\% of runs) because they split off outliers; HDBSCAN never finds two clusters of $\ge5\%$. BIC
+prefers 2--5 spherical or diagonal components, but $K=1$ where the full covariance can be fitted (sliding-window
+precision): the extra components only describe the skewed, correlated cloud.
+
+Of the 117 shortlisted configurations, 24 pass all filters. All have $K=2$, all are precision or ``both'', and almost
+all are K-means or spectral clustering. No colour-bias configuration passes: all fail trial resampling (best mean
+ARI 0.46). Many with the highest ASW or null gain fail
+(complete-linkage or GMM splits cutting off a small group); one index alone would have picked them.
+
+\subsection{The winners: a stable cut on memory quality (the control)}
+The raw-data winner (sliding windows, mean $|\text{error}|$, spectral, $K=2$) splits people into 467 with good
+memory and 182 who guess twice as often (median 15\% vs 7\% of trials) and are less precise on remembered trials
+(\ang{26} vs \ang{21}). The cleaned-data winner splits 418/231 along precision on remembered trials (ARI 0.83 with a
+cut on it). The two winners agree only at ARI 0.46: cleaning moves the split from ``how often you forget'' to ``how
+precisely you remember''. Both are very robust to the binning (ARI with every other binning 0.91--1.0 for raw,
+0.76--0.93 for cleaned). Fig.~\ref{fig:winner} shows that the clusters differ in level, not in shape: the bias curves
+are nearly identical and the error curves are close to parallel. Silhouette plots show one cloud
+without a gap. So the split is a reproducible cut through a continuum, useful for comparing better and worse
+performers but not two types of people.
+
+\subsection{Why there are no anisotropy groups}
+\label{sec:aniso}
+With guesses down-weighted the group bias curve has four attractors, at about \ang{60}, \ang{148}, \ang{230} and
+\ang{350} (Fig.~\ref{fig:aniso}A); without weights the one near \ang{60} is flattened away. Weighting also makes
+individual patterns more reliable (split-half reliability of binned bias 0.50 $\to$ 0.57, shape of imprecision
+0.3 $\to$ 0.5, Fourier bias fit 0.64).
+
+People differ in two continuous ways. (1) \textbf{Strength:} the attractor gain has median 1.00 and 10--90\% range
+0.48--1.55, and is almost unrelated to overall error ($r=0.07$). The strongest dimensions found by clustering the
+colours are the same pattern. (2) \textbf{Position:} each attractor sits a few degrees to the left or right for
+different people (true SD \ang{7}--\ang{9}); for the strong attractors at \ang{230} and \ang{350} the reliability is
+0.49 and 0.55, and people selected as ``left'' or ``right'' on odd trials still differ by about \ang{16} on even
+trials. Shifts of different attractors are nearly uncorrelated ($|r|\le0.19$), so nobody is simply ``rotated''.
+
+Neither forms groups (Fig.~\ref{fig:aniso}C, D). None of the 168 anisotropy candidates passes all criteria; the usual
+failure is split-half replication. The closest (weighted Fourier fit, GMM, $K=2$) is stable (0.89), beats the null
+($z=5.6$) and is not driven by the level ($\eta^2=0.09$), but replicates at only 0.27, and its two clusters have the
+same attractors with different strength. Clustering the colours gives arcs that only partly agree between two halves
+of the people (ARI $\le0.51$), and clustering people on their attractor positions replicates at 0.11.
+One apparent structure was an artefact: unweighted GMMs on bias features beat the null hugely ($z=45$) by isolating
+the 7\% weakest participants, whose near-random bias estimates give heavy tails (excess kurtosis up to 58); with
+weights the tails vanish (at most 1.0) and so does the effect.
+
+\textbf{Individual anisotropy is real, mostly as amplitude.} In the per-person permutation test 93\% of participants
+have detectable colour-dependent bias and 78\% colour-dependent imprecision (after correction; 5\% expected by
+chance). For 43\% the bias is not just the group curve scaled: part of the shape is their own. In Fourier terms, the
+strongest harmonic of the group curve is the third (about \ang{7}). For it 80\% of people have their phase within
+$\pm\ang{15}$ of the group's, its amplitude is the most reliable (split-half $r=0.48$) and it is essentially the
+attractor gain ($r=0.77$). For every harmonic the people form one cloud around the group in the amplitude--phase
+plane, never two: the same pattern with different amplitude, plus small individual phase shifts (the attractor shifts
+above).
+
+\textbf{Stable over the session, and unrelated to memory quality.} From early to late trials the mean error drops by
+about \ang{3} and the pull weakens slightly (largest pull \ang{13} $\to$ \ang{11.5}), but every block's bias curve
+correlates $>0.99$ with the full curve, and a person's gain is as consistent between the two halves of the session
+($r=0.49$) as between odd and even trials (0.45). The gain is unrelated to the guess rate ($r\approx-0.1$). It
+correlates with the memory SD of the mixture model ($r=0.41$), but a strong pull itself spreads the errors: removing each
+person's own bias curve gives 0.26, and taking gain and SD from different halves of the trials gives 0.08. This also
+explains why the precision-based clusters above have a slightly higher gain in the worse group.
+
+\section{Discussion and limitations}
+Small null gains, BIC choosing $K=1$ when it can model the correlations, and HDBSCAN all agree that there are no
+dense groups. Stability alone was not enough: the memory-quality split is very stable but is a cut through a
+continuum. Trial resampling and split-half replication were the decisive checks, because individual profiles are
+noisy.
+
+Limitations: without age or other demographics in the
+CSV we could not check whether the memory-quality clusters follow age. With 224 trials, attractor positions and strengths are
+measured with reliability of only about 0.3--0.6, so weak groups could be hidden by noise. Our null is a single
+Gaussian; a skewed one-population null would be stricter. A hierarchical model of the individual curves with a
+circular likelihood would give less noisy individual estimates (future work).
+
+\section{Conclusion}
+The 649 participants share the same colour categories. They differ continuously in memory quality, in how strongly
+they are pulled towards the categories, and in where exactly each category sits, but they do not form groups with
+distinct anisotropy patterns. The only reproducible clustering splits people by memory quality.
+
+\clearpage
+\section*{Ethical risks}
+\todo{200--400 words, not counted in the 4 pages. Draft below; currently about 330 words.}
+
+\textbf{Risk.} The main risk we identified is that cluster labels such as ``poor memory'' are read as a property of a
+person, or reused for screening. The impacted stakeholders are the CAM-CAN volunteers, many of them older adults,
+and indirectly people who might later be screened with a similar tool (for example for cognitive decline, or by an
+insurer or employer). A wrong label could cause worry, stigma or unfair decisions. The severity is moderate to high
+for a person who is mislabelled; the likelihood is low in our course project, but higher if the labels or code were
+reused without their caveats.
+
+\textbf{How we evaluated it.} We measured how much a person's label can be trusted. Our own results show that the
+clusters are a cut through a continuum (small gains over a no-cluster null, BIC choosing one population, HDBSCAN
+finding no dense groups), that labels depend on preprocessing (raw and cleaned clusterings agree only at ARI 0.46),
+and that resampling a person's own trials changes many labels (trial ARI 0.59--0.72). Many people sit on the border
+between clusters (silhouette near 0). We used the Digital Ethics Canvas~\cite{hardebolle2023} to go through the
+other risks (privacy, fairness, misuse).
+
+\textbf{What we did.} We present the clusters as a description of the population and say explicitly that they are
+not types of people and are not diagnostic. We report reliability next to every individual measure. The saved labels
+contain only the anonymised CAM-CAN IDs and no other personal data, and we did not try to link them to other
+sources. A barrier is that we have no age or sex data, so we could not check whether the clusters are biased
+against a demographic group; this would have to be done before any use beyond research.
+\todo{check the CAM-CAN data-use terms: the raw CSV is currently committed to the GitHub repository.}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\appendix[Use of AI tools]
+\todo{Each team member adds how they used AI tools. Draft for the parts done with Claude:}
+We used Claude (Anthropic), through Claude Code, as a coding and writing assistant. It helped us
+(i) rewrite the explanations in our notebooks in simpler language;
+(ii) write and debug code for the anisotropy analyses (memory-vs-guess weights, attractor gain and shifts,
+clustering the colours) and the baseline tables, after we decided what to test;
+(iii) re-run the notebooks and update numbers in the text when settings changed; and
+(iv) draft this report from our notebook outputs.
+We checked every number in the report against the notebook outputs and reviewed all code and text. The research
+questions, the choice of methods and evaluation criteria, and the interpretation are ours, and we are responsible for
+all content.
+
+\end{document}
