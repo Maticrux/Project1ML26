@@ -1,223 +1,223 @@
 data,binning,feature,aim,family,bic_best_K,bic_best_cov,bic_K1_minus_best
-raw,eq4,bias,colour bias,equal,2,diag,136.3556982240707
-raw,eq4,abs,precision,equal,5,spherical,225.4750135393533
+raw,eq4,bias,colour bias,equal,2,diag,136.35569822406978
+raw,eq4,abs,precision,equal,5,spherical,225.47501353935422
 raw,eq4,sd,precision,equal,2,tied,11.078330366223781
-raw,eq4,bias+abs,both,equal,2,full,307.4876693564038
-raw,eq4s,bias,colour bias,equal-shifted,2,full,62.387396175341564
-raw,eq4s,abs,precision,equal-shifted,5,spherical,200.38343411303686
-raw,eq4s,sd,precision,equal-shifted,1,tied,0.0
-raw,eq4s,bias+abs,both,equal-shifted,2,full,201.5854590259678
-raw,eq6,bias,colour bias,equal,3,diag,239.5429768911108
-raw,eq6,abs,precision,equal,5,spherical,296.5582138060345
-raw,eq6,sd,precision,equal,1,full,0.0
-raw,eq6,bias+abs,both,equal,3,full,210.82224221322576
-raw,eq6s,bias,colour bias,equal-shifted,2,diag,273.721109069711
-raw,eq6s,abs,precision,equal-shifted,5,spherical,277.93962353169627
-raw,eq6s,sd,precision,equal-shifted,2,tied,6.9334483594857375
-raw,eq6s,bias+abs,both,equal-shifted,4,diag,375.64917332130426
-raw,eq7,bias,colour bias,equal,3,diag,342.9623591534564
+raw,eq4,bias+abs,both,equal,2,full,307.4876693564029
+raw,eq4s,bias,colour bias,equal-shifted,2,full,62.38739617534338
+raw,eq4s,abs,precision,equal-shifted,5,spherical,200.38343411304868
+raw,eq4s,sd,precision,equal-shifted,1,full,0.0
+raw,eq4s,bias+abs,both,equal-shifted,2,full,201.5854590259687
+raw,eq6,bias,colour bias,equal,3,diag,239.542976891109
+raw,eq6,abs,precision,equal,5,spherical,296.5582138060381
+raw,eq6,sd,precision,equal,1,tied,0.0
+raw,eq6,bias+abs,both,equal,3,full,210.82224221314027
+raw,eq6s,bias,colour bias,equal-shifted,2,diag,273.72110906970374
+raw,eq6s,abs,precision,equal-shifted,5,spherical,277.9396235316872
+raw,eq6s,sd,precision,equal-shifted,2,tied,6.9334483594839185
+raw,eq6s,bias+abs,both,equal-shifted,4,diag,375.6491733213188
+raw,eq7,bias,colour bias,equal,3,diag,342.96235915344914
 raw,eq7,abs,precision,equal,5,spherical,244.70927292872693
 raw,eq7,sd,precision,equal,1,tied,0.0
-raw,eq7,bias+abs,both,equal,4,diag,273.51654151656294
+raw,eq7,bias+abs,both,equal,4,diag,273.51654151656203
 raw,eq7s,bias,colour bias,equal-shifted,2,diag,296.9445041636518
-raw,eq7s,abs,precision,equal-shifted,5,spherical,324.61423463372194
-raw,eq7s,sd,precision,equal-shifted,1,full,0.0
-raw,eq7s,bias+abs,both,equal-shifted,5,diag,265.3274017788135
-raw,eq8,bias,colour bias,equal,2,diag,329.2027939466061
-raw,eq8,abs,precision,equal,5,spherical,415.2717896035483
-raw,eq8,sd,precision,equal,4,spherical,29.072757537627695
-raw,eq8,bias+abs,both,equal,4,diag,420.00742147891833
+raw,eq7s,abs,precision,equal-shifted,5,spherical,324.6142346337274
+raw,eq7s,sd,precision,equal-shifted,1,tied,0.0
+raw,eq7s,bias+abs,both,equal-shifted,5,diag,265.32740177881806
+raw,eq8,bias,colour bias,equal,2,diag,329.2027939466079
+raw,eq8,abs,precision,equal,5,spherical,415.2717896035556
+raw,eq8,sd,precision,equal,4,spherical,29.07275753763497
+raw,eq8,bias+abs,both,equal,4,diag,420.00742147892197
 raw,eq8s,bias,colour bias,equal-shifted,3,diag,435.74489826329045
-raw,eq8s,abs,precision,equal-shifted,4,spherical,311.5596798555871
-raw,eq8s,sd,precision,equal-shifted,4,spherical,13.140690043070208
-raw,eq8s,bias+abs,both,equal-shifted,4,diag,395.48079152090577
-raw,eq9,bias,colour bias,equal,4,diag,396.5266998591287
-raw,eq9,abs,precision,equal,6,spherical,335.6861692319799
+raw,eq8s,abs,precision,equal-shifted,4,spherical,311.5596798555889
+raw,eq8s,sd,precision,equal-shifted,4,spherical,13.140690043068389
+raw,eq8s,bias+abs,both,equal-shifted,4,diag,395.4807915209076
+raw,eq9,bias,colour bias,equal,4,diag,396.52669985912144
+raw,eq9,abs,precision,equal,6,spherical,335.68616923198715
 raw,eq9,sd,precision,equal,4,spherical,36.17953209098232
-raw,eq9,bias+abs,both,equal,5,diag,394.8878700805926
+raw,eq9,bias+abs,both,equal,5,diag,394.8878700806008
 raw,eq9s,bias,colour bias,equal-shifted,3,diag,399.22346210420255
-raw,eq9s,abs,precision,equal-shifted,5,spherical,386.4363856354539
-raw,eq9s,sd,precision,equal-shifted,4,spherical,26.111352332040042
-raw,eq9s,bias+abs,both,equal-shifted,4,diag,469.3670482135649
+raw,eq9s,abs,precision,equal-shifted,5,spherical,386.43638563544664
+raw,eq9s,sd,precision,equal-shifted,4,spherical,26.11135233204368
+raw,eq9s,bias+abs,both,equal-shifted,4,diag,469.3670482135685
 raw,eq10,bias,colour bias,equal,4,diag,499.44246820788976
-raw,eq10,abs,precision,equal,6,spherical,429.7031667798765
+raw,eq10,abs,precision,equal,6,spherical,429.7031667798801
 raw,eq10,sd,precision,equal,4,spherical,78.53979240511217
-raw,eq10,bias+abs,both,equal,4,diag,702.2497203764692
-raw,eq10s,bias,colour bias,equal-shifted,4,diag,472.6119196509899
-raw,eq10s,abs,precision,equal-shifted,5,spherical,391.8416612717665
+raw,eq10,bias+abs,both,equal,4,diag,702.2497203764651
+raw,eq10s,bias,colour bias,equal-shifted,4,diag,472.6119196509935
+raw,eq10s,abs,precision,equal-shifted,5,spherical,391.8416612717592
 raw,eq10s,sd,precision,equal-shifted,4,spherical,45.637364188496576
-raw,eq10s,bias+abs,both,equal-shifted,6,diag,436.9592427380521
+raw,eq10s,bias+abs,both,equal-shifted,6,diag,436.9592427380571
 raw,eq11,bias,colour bias,equal,4,diag,606.5832344516675
 raw,eq11,abs,precision,equal,4,spherical,451.190971563763
-raw,eq11,sd,precision,equal,4,spherical,142.13506312616664
-raw,eq11,bias+abs,both,equal,5,diag,836.6434316490906
-raw,eq11s,bias,colour bias,equal-shifted,4,diag,527.731657066226
-raw,eq11s,abs,precision,equal-shifted,5,spherical,410.0079825511639
-raw,eq11s,sd,precision,equal-shifted,4,spherical,82.91970125631997
-raw,eq11s,bias+abs,both,equal-shifted,5,diag,623.8804367888513
-raw,eq12,bias,colour bias,equal,3,diag,606.4582322890783
-raw,eq12,abs,precision,equal,5,spherical,557.5803816119078
-raw,eq12,sd,precision,equal,4,spherical,143.30090990411918
-raw,eq12,bias+abs,both,equal,4,diag,889.8616640478397
-raw,eq12s,bias,colour bias,equal-shifted,4,diag,635.2045040510893
-raw,eq12s,abs,precision,equal-shifted,4,spherical,455.41381497921975
-raw,eq12s,sd,precision,equal-shifted,4,spherical,188.455696630499
-raw,eq12s,bias+abs,both,equal-shifted,5,diag,800.635110320417
-raw,eq14,bias,colour bias,equal,4,diag,816.0101306808974
-raw,eq14,abs,precision,equal,5,spherical,521.4977117789531
-raw,eq14,sd,precision,equal,4,spherical,272.5333898815952
-raw,eq14,bias+abs,both,equal,5,diag,1208.5467742858718
+raw,eq11,sd,precision,equal,4,spherical,142.13506312617028
+raw,eq11,bias+abs,both,equal,5,diag,836.6434316490861
+raw,eq11s,bias,colour bias,equal-shifted,4,diag,527.7316570662188
+raw,eq11s,abs,precision,equal-shifted,5,spherical,410.00798255115296
+raw,eq11s,sd,precision,equal-shifted,4,spherical,82.91970125632724
+raw,eq11s,bias+abs,both,equal-shifted,5,diag,623.8804367888463
+raw,eq12,bias,colour bias,equal,3,diag,606.4582322890856
+raw,eq12,abs,precision,equal,5,spherical,557.5803816119187
+raw,eq12,sd,precision,equal,4,spherical,143.30090990411554
+raw,eq12,bias+abs,both,equal,4,diag,889.8616640478494
+raw,eq12s,bias,colour bias,equal-shifted,4,diag,635.204504051093
+raw,eq12s,abs,precision,equal-shifted,4,spherical,455.41381497923794
+raw,eq12s,sd,precision,equal-shifted,4,spherical,188.45569663049173
+raw,eq12s,bias+abs,both,equal-shifted,5,diag,800.6351103204195
+raw,eq14,bias,colour bias,equal,4,diag,816.0101306808901
+raw,eq14,abs,precision,equal,5,spherical,521.497711778964
+raw,eq14,sd,precision,equal,4,spherical,272.5333898816061
+raw,eq14,bias+abs,both,equal,5,diag,1208.54677428586
 raw,eq14s,bias,colour bias,equal-shifted,4,diag,866.374170542349
 raw,eq14s,abs,precision,equal-shifted,5,spherical,720.0699095040654
-raw,eq14s,sd,precision,equal-shifted,4,spherical,325.0168022683865
-raw,eq14s,bias+abs,both,equal-shifted,4,diag,1405.80500509895
-raw,eq16,bias,colour bias,equal,5,diag,922.4491647617397
-raw,eq16,abs,precision,equal,5,spherical,939.2570350592905
-raw,eq16,sd,precision,equal,4,spherical,501.5729902314524
-raw,eq16,bias+abs,both,equal,5,diag,1914.219691276715
-raw,eq16s,bias,colour bias,equal-shifted,4,diag,985.3449589190204
-raw,eq16s,abs,precision,equal-shifted,5,spherical,813.9857779071281
-raw,eq16s,sd,precision,equal-shifted,4,spherical,471.5470729363915
-raw,eq16s,bias+abs,both,equal-shifted,5,diag,1940.52120195495
-raw,eq18,bias,colour bias,equal,4,diag,1133.9973385234844
+raw,eq14s,sd,precision,equal-shifted,4,spherical,325.0168022683829
+raw,eq14s,bias+abs,both,equal-shifted,4,diag,1405.8050050989486
+raw,eq16,bias,colour bias,equal,5,diag,922.4491647617178
+raw,eq16,abs,precision,equal,5,spherical,939.2570350592832
+raw,eq16,sd,precision,equal,4,spherical,501.57299023146334
+raw,eq16,bias+abs,both,equal,5,diag,1914.2196912767176
+raw,eq16s,bias,colour bias,equal-shifted,4,diag,985.3449589190168
+raw,eq16s,abs,precision,equal-shifted,5,spherical,813.9857779071353
+raw,eq16s,sd,precision,equal-shifted,4,spherical,471.5470729364024
+raw,eq16s,bias+abs,both,equal-shifted,5,diag,1940.5212019549435
+raw,eq18,bias,colour bias,equal,4,diag,1133.997338523499
 raw,eq18,abs,precision,equal,5,spherical,1023.2443295212142
-raw,eq18,sd,precision,equal,4,spherical,634.8984788666203
-raw,eq18,bias+abs,both,equal,5,diag,2585.9650467321035
-raw,eq18s,bias,colour bias,equal-shifted,4,diag,1119.863060169133
-raw,eq18s,abs,precision,equal-shifted,5,spherical,1062.5401641153003
+raw,eq18,sd,precision,equal,4,spherical,634.8984788666239
+raw,eq18,bias+abs,both,equal,5,diag,2585.965046732109
+raw,eq18s,bias,colour bias,equal-shifted,4,diag,1119.8630601691257
+raw,eq18s,abs,precision,equal-shifted,5,spherical,1062.5401641152857
 raw,eq18s,sd,precision,equal-shifted,4,spherical,656.5694835905997
-raw,eq18s,bias+abs,both,equal-shifted,6,diag,2554.0617154415895
-raw,eq20,bias,colour bias,equal,3,diag,1376.9801148862243
+raw,eq18s,bias+abs,both,equal-shifted,6,diag,2554.0617154416004
+raw,eq20,bias,colour bias,equal,3,diag,1376.980114886217
 raw,eq20,abs,precision,equal,4,spherical,1296.9775206317136
-raw,eq20,sd,precision,equal,4,spherical,859.192748709982
-raw,eq20,bias+abs,both,equal,5,diag,3516.8480748365373
+raw,eq20,sd,precision,equal,4,spherical,859.1927487099929
+raw,eq20,bias+abs,both,equal,5,diag,3516.848074836508
 raw,eq20s,bias,colour bias,equal-shifted,4,diag,1421.8032008469017
-raw,eq20s,abs,precision,equal-shifted,4,spherical,1222.1171671123593
-raw,eq20s,sd,precision,equal-shifted,4,spherical,957.1543746477946
-raw,eq20s,bias+abs,both,equal-shifted,5,diag,3225.778554032563
+raw,eq20s,abs,precision,equal-shifted,4,spherical,1222.1171671123739
+raw,eq20s,sd,precision,equal-shifted,4,spherical,957.1543746477982
+raw,eq20s,bias+abs,both,equal-shifted,5,diag,3225.778554032572
 raw,slide45,bias,colour bias,sliding,3,tied,27.863472935001482
 raw,slide45,abs,precision,sliding,1,tied,0.0
 raw,slide45,sd,precision,sliding,1,full,0.0
 raw,slide45,bias+abs,both,sliding,1,full,0.0
 raw,cat4,bias,colour bias,category,3,diag,42.678792435071045
-raw,cat4,abs,precision,category,4,spherical,185.7681789297376
-raw,cat4,sd,precision,category,1,full,0.0
+raw,cat4,abs,precision,category,4,spherical,185.7681789297485
+raw,cat4,sd,precision,category,1,tied,0.0
 raw,cat4,bias+abs,both,category,2,full,210.43280753397357
-raw,cat8,bias,colour bias,category,3,diag,422.8974210742381
-raw,cat8,abs,precision,category,5,spherical,348.2692732563937
-raw,cat8,sd,precision,category,4,spherical,17.776233361799314
+raw,cat8,bias,colour bias,category,3,diag,422.89742107423626
+raw,cat8,abs,precision,category,5,spherical,348.26927325638644
+raw,cat8,sd,precision,category,4,spherical,17.77623336179022
 raw,cat8,bias+abs,both,category,5,diag,406.1568381248053
-raw,fourier3,bias,colour bias,fourier,4,spherical,95.3943987405346
-raw,fourier3,abs,precision,fourier,3,diag,312.2012043013892
-raw,fourier3,bias+abs,both,fourier,3,diag,437.6299505685465
-cleaned,eq4,bias,colour bias,equal,2,diag,25.622081007900306
+raw,fourier3,bias,colour bias,fourier,4,spherical,95.39439874053642
+raw,fourier3,abs,precision,fourier,3,diag,312.20120430138377
+raw,fourier3,bias+abs,both,fourier,3,diag,437.62995056854834
+cleaned,eq4,bias,colour bias,equal,2,diag,25.622081007898487
 cleaned,eq4,abs,precision,equal,2,full,93.11325740292341
-cleaned,eq4,sd,precision,equal,3,spherical,18.796282624300147
-cleaned,eq4,bias+abs,both,equal,2,full,183.81769383650135
-cleaned,eq4s,bias,colour bias,equal-shifted,1,tied,0.0
-cleaned,eq4s,abs,precision,equal-shifted,4,spherical,49.098494074103655
+cleaned,eq4,sd,precision,equal,3,spherical,18.796282624318337
+cleaned,eq4,bias+abs,both,equal,2,full,183.81769383650408
+cleaned,eq4s,bias,colour bias,equal-shifted,1,full,0.0
+cleaned,eq4s,abs,precision,equal-shifted,4,spherical,49.098494074105474
 cleaned,eq4s,sd,precision,equal-shifted,1,full,0.0
-cleaned,eq4s,bias+abs,both,equal-shifted,6,spherical,110.91267632236395
-cleaned,eq6,bias,colour bias,equal,2,diag,38.21089428803862
-cleaned,eq6,abs,precision,equal,3,diag,146.30712243069684
-cleaned,eq6,sd,precision,equal,3,spherical,62.51066349964276
-cleaned,eq6,bias+abs,both,equal,3,tied,77.36802412137877
-cleaned,eq6s,bias,colour bias,equal-shifted,2,diag,158.95829707530356
-cleaned,eq6s,abs,precision,equal-shifted,4,spherical,162.39985967495522
-cleaned,eq6s,sd,precision,equal-shifted,3,spherical,32.98961362236696
-cleaned,eq6s,bias+abs,both,equal-shifted,4,diag,338.2631051758899
+cleaned,eq4s,bias+abs,both,equal-shifted,6,spherical,110.9126763223694
+cleaned,eq6,bias,colour bias,equal,2,diag,38.21089428803316
+cleaned,eq6,abs,precision,equal,3,diag,146.30712243070047
+cleaned,eq6,sd,precision,equal,3,spherical,62.5106634996464
+cleaned,eq6,bias+abs,both,equal,3,tied,77.3680241213824
+cleaned,eq6s,bias,colour bias,equal-shifted,2,diag,158.95829707530174
+cleaned,eq6s,abs,precision,equal-shifted,4,spherical,162.39985967495704
+cleaned,eq6s,sd,precision,equal-shifted,3,spherical,32.989613622392426
+cleaned,eq6s,bias+abs,both,equal-shifted,4,diag,338.26310517589263
 cleaned,eq7,bias,colour bias,equal,2,diag,141.31762712840464
-cleaned,eq7,abs,precision,equal,3,diag,129.3599407187976
-cleaned,eq7,sd,precision,equal,4,spherical,36.1126894962581
-cleaned,eq7,bias+abs,both,equal,2,tied,98.52087702042445
+cleaned,eq7,abs,precision,equal,3,diag,129.35994071881214
+cleaned,eq7,sd,precision,equal,4,spherical,36.112689496265375
+cleaned,eq7,bias+abs,both,equal,2,tied,98.52087702042991
 cleaned,eq7s,bias,colour bias,equal-shifted,2,diag,111.54957287829166
-cleaned,eq7s,abs,precision,equal-shifted,4,spherical,166.3968744505255
-cleaned,eq7s,sd,precision,equal-shifted,3,spherical,81.14809359949686
-cleaned,eq7s,bias+abs,both,equal-shifted,2,full,125.32209404232981
+cleaned,eq7s,abs,precision,equal-shifted,4,spherical,166.39687445052186
+cleaned,eq7s,sd,precision,equal-shifted,3,spherical,81.14809359950414
+cleaned,eq7s,bias+abs,both,equal-shifted,2,full,125.32209404232799
 cleaned,eq8,bias,colour bias,equal,2,diag,124.58066915452764
 cleaned,eq8,abs,precision,equal,3,diag,248.89801157902548
-cleaned,eq8,sd,precision,equal,4,spherical,87.8805539268651
-cleaned,eq8,bias+abs,both,equal,4,tied,114.60196414668462
+cleaned,eq8,sd,precision,equal,4,spherical,87.88055392687966
+cleaned,eq8,bias+abs,both,equal,4,tied,114.6019641466819
 cleaned,eq8s,bias,colour bias,equal-shifted,3,diag,153.4262918389304
-cleaned,eq8s,abs,precision,equal-shifted,3,diag,109.00442095401377
-cleaned,eq8s,sd,precision,equal-shifted,3,spherical,108.20419943351953
-cleaned,eq8s,bias+abs,both,equal-shifted,3,tied,25.069461761137973
-cleaned,eq9,bias,colour bias,equal,4,diag,168.9207506862731
-cleaned,eq9,abs,precision,equal,3,diag,187.71598447976066
-cleaned,eq9,sd,precision,equal,3,spherical,124.45844392941945
-cleaned,eq9,bias+abs,both,equal,3,tied,105.22352070842044
-cleaned,eq9s,bias,colour bias,equal-shifted,2,diag,151.70959034605403
+cleaned,eq8s,abs,precision,equal-shifted,3,diag,109.00442095401013
+cleaned,eq8s,sd,precision,equal-shifted,3,spherical,108.20419943353772
+cleaned,eq8s,bias+abs,both,equal-shifted,3,tied,25.06946176114252
+cleaned,eq9,bias,colour bias,equal,4,diag,168.92075068628037
+cleaned,eq9,abs,precision,equal,3,diag,187.7159844797534
+cleaned,eq9,sd,precision,equal,3,spherical,124.4584439294049
+cleaned,eq9,bias+abs,both,equal,3,tied,105.22352070841953
+cleaned,eq9s,bias,colour bias,equal-shifted,2,diag,151.7095903460613
 cleaned,eq9s,abs,precision,equal-shifted,3,diag,193.0726869024693
-cleaned,eq9s,sd,precision,equal-shifted,3,spherical,91.29249732378958
-cleaned,eq9s,bias+abs,both,equal-shifted,4,tied,127.67279137600144
+cleaned,eq9s,sd,precision,equal-shifted,3,spherical,91.29249732378594
+cleaned,eq9s,bias+abs,both,equal-shifted,4,tied,127.67279137601327
 cleaned,eq10,bias,colour bias,equal,4,diag,189.1441505025141
-cleaned,eq10,abs,precision,equal,4,spherical,240.8620067294105
-cleaned,eq10,sd,precision,equal,3,spherical,97.2865140549111
-cleaned,eq10,bias+abs,both,equal,5,diag,48.91415027556559
-cleaned,eq10s,bias,colour bias,equal-shifted,4,diag,223.6001137842468
-cleaned,eq10s,abs,precision,equal-shifted,3,diag,166.81290440512748
-cleaned,eq10s,sd,precision,equal-shifted,4,spherical,184.30876880359938
-cleaned,eq10s,bias+abs,both,equal-shifted,3,tied,88.61371308839625
+cleaned,eq10,abs,precision,equal,4,spherical,240.86200672941777
+cleaned,eq10,sd,precision,equal,3,spherical,97.28651405490382
+cleaned,eq10,bias+abs,both,equal,5,diag,48.91415027557832
+cleaned,eq10s,bias,colour bias,equal-shifted,4,diag,223.60011378424315
+cleaned,eq10s,abs,precision,equal-shifted,3,diag,166.81290440510566
+cleaned,eq10s,sd,precision,equal-shifted,4,spherical,184.30876880358846
+cleaned,eq10s,bias+abs,both,equal-shifted,3,tied,88.61371308837897
 cleaned,eq11,bias,colour bias,equal,4,diag,192.35534121275487
 cleaned,eq11,abs,precision,equal,3,diag,150.28899953681685
 cleaned,eq11,sd,precision,equal,3,spherical,215.39939137881083
-cleaned,eq11,bias+abs,both,equal,3,tied,4.011010390862793
+cleaned,eq11,bias+abs,both,equal,3,tied,4.011010390864158
 cleaned,eq11s,bias,colour bias,equal-shifted,4,diag,271.99867147783516
-cleaned,eq11s,abs,precision,equal-shifted,3,diag,184.96074294997015
-cleaned,eq11s,sd,precision,equal-shifted,4,spherical,149.21308755509017
+cleaned,eq11s,abs,precision,equal-shifted,3,diag,184.96074294999926
+cleaned,eq11s,sd,precision,equal-shifted,4,spherical,149.21308755509745
 cleaned,eq11s,bias+abs,both,equal-shifted,2,tied,45.91552613361955
-cleaned,eq12,bias,colour bias,equal,4,diag,332.4208293549309
-cleaned,eq12,abs,precision,equal,3,diag,241.69535754779645
-cleaned,eq12,sd,precision,equal,4,spherical,211.040946822588
-cleaned,eq12,bias+abs,both,equal,5,diag,167.64316839858793
+cleaned,eq12,bias,colour bias,equal,4,diag,332.42082935492726
+cleaned,eq12,abs,precision,equal,3,diag,241.69535754780372
+cleaned,eq12,sd,precision,equal,4,spherical,211.04094682258074
+cleaned,eq12,bias+abs,both,equal,5,diag,167.6431683985752
 cleaned,eq12s,bias,colour bias,equal-shifted,4,diag,180.68862298901513
-cleaned,eq12s,abs,precision,equal-shifted,3,diag,171.5852419207149
-cleaned,eq12s,sd,precision,equal-shifted,4,spherical,222.84534459304632
-cleaned,eq12s,bias+abs,both,equal-shifted,1,tied,0.0
-cleaned,eq14,bias,colour bias,equal,4,diag,308.63740250247065
+cleaned,eq12s,abs,precision,equal-shifted,3,diag,171.58524192072218
+cleaned,eq12s,sd,precision,equal-shifted,4,spherical,222.84534459301722
+cleaned,eq12s,bias+abs,both,equal-shifted,1,full,0.0
+cleaned,eq14,bias,colour bias,equal,4,diag,308.6374025024743
 cleaned,eq14,abs,precision,equal,4,spherical,159.81479811172176
-cleaned,eq14,sd,precision,equal,4,spherical,315.3760303679519
-cleaned,eq14,bias+abs,both,equal,5,diag,16.694132755980036
-cleaned,eq14s,bias,colour bias,equal-shifted,4,diag,229.56840512545023
-cleaned,eq14s,abs,precision,equal-shifted,3,diag,272.85580506936094
-cleaned,eq14s,sd,precision,equal-shifted,4,spherical,390.1514449941387
-cleaned,eq14s,bias+abs,both,equal-shifted,5,diag,252.42301108127936
-cleaned,eq16,bias,colour bias,equal,4,diag,337.87871716896916
-cleaned,eq16,abs,precision,equal,3,diag,343.43013593457727
-cleaned,eq16,sd,precision,equal,4,spherical,435.0938337681364
-cleaned,eq16,bias+abs,both,equal,5,diag,395.5996525253586
-cleaned,eq16s,bias,colour bias,equal-shifted,3,diag,281.9039320041338
-cleaned,eq16s,abs,precision,equal-shifted,4,spherical,205.80783655601408
-cleaned,eq16s,sd,precision,equal-shifted,4,spherical,456.43581480115245
-cleaned,eq16s,bias+abs,both,equal-shifted,5,diag,279.5816532738254
-cleaned,eq18,bias,colour bias,equal,4,diag,433.390354354764
-cleaned,eq18,abs,precision,equal,4,spherical,380.97512633237056
-cleaned,eq18,sd,precision,equal,4,spherical,609.0705266253208
-cleaned,eq18,bias+abs,both,equal,5,diag,841.9445439101564
+cleaned,eq14,sd,precision,equal,4,spherical,315.37603036793735
+cleaned,eq14,bias+abs,both,equal,5,diag,16.694132755985493
+cleaned,eq14s,bias,colour bias,equal-shifted,4,diag,229.56840512544295
+cleaned,eq14s,abs,precision,equal-shifted,3,diag,272.8558050693391
+cleaned,eq14s,sd,precision,equal-shifted,4,spherical,390.1514449941533
+cleaned,eq14s,bias+abs,both,equal-shifted,5,diag,252.4230110812739
+cleaned,eq16,bias,colour bias,equal,4,diag,337.8787171689837
+cleaned,eq16,abs,precision,equal,3,diag,343.4301359345627
+cleaned,eq16,sd,precision,equal,4,spherical,435.0938337681291
+cleaned,eq16,bias+abs,both,equal,5,diag,395.59965252536404
+cleaned,eq16s,bias,colour bias,equal-shifted,3,diag,281.9039320041411
+cleaned,eq16s,abs,precision,equal-shifted,4,spherical,205.8078365559777
+cleaned,eq16s,sd,precision,equal-shifted,4,spherical,456.4358148011597
+cleaned,eq16s,bias+abs,both,equal-shifted,5,diag,279.5816532738145
+cleaned,eq18,bias,colour bias,equal,4,diag,433.39035435477126
+cleaned,eq18,abs,precision,equal,4,spherical,380.97512633237784
+cleaned,eq18,sd,precision,equal,4,spherical,609.070526625299
+cleaned,eq18,bias+abs,both,equal,5,diag,841.9445439101473
 cleaned,eq18s,bias,colour bias,equal-shifted,4,diag,438.3884283145162
-cleaned,eq18s,abs,precision,equal-shifted,5,spherical,470.03232256941556
-cleaned,eq18s,sd,precision,equal-shifted,4,spherical,695.97129204066
-cleaned,eq18s,bias+abs,both,equal-shifted,5,diag,910.8168366612463
-cleaned,eq20,bias,colour bias,equal,4,diag,618.7934413431722
-cleaned,eq20,abs,precision,equal,3,diag,541.0861210727744
+cleaned,eq18s,abs,precision,equal-shifted,5,spherical,470.032322569401
+cleaned,eq18s,sd,precision,equal-shifted,4,spherical,695.9712920406528
+cleaned,eq18s,bias+abs,both,equal-shifted,5,diag,910.8168366612363
+cleaned,eq20,bias,colour bias,equal,4,diag,618.7934413431649
+cleaned,eq20,abs,precision,equal,3,diag,541.0861210728035
 cleaned,eq20,sd,precision,equal,4,spherical,779.0870065355775
-cleaned,eq20,bias+abs,both,equal,5,diag,1463.1565788891212
-cleaned,eq20s,bias,colour bias,equal-shifted,4,diag,640.7746466256649
-cleaned,eq20s,abs,precision,equal-shifted,3,diag,456.40530214001774
-cleaned,eq20s,sd,precision,equal-shifted,4,spherical,846.1964510154576
-cleaned,eq20s,bias+abs,both,equal-shifted,5,diag,1220.6969245234186
-cleaned,slide45,bias,colour bias,sliding,5,tied,23.005758772735135
+cleaned,eq20,bias+abs,both,equal,5,diag,1463.1565788891266
+cleaned,eq20s,bias,colour bias,equal-shifted,4,diag,640.7746466256722
+cleaned,eq20s,abs,precision,equal-shifted,3,diag,456.40530214001046
+cleaned,eq20s,sd,precision,equal-shifted,4,spherical,846.1964510154357
+cleaned,eq20s,bias+abs,both,equal-shifted,5,diag,1220.6969245234004
+cleaned,slide45,bias,colour bias,sliding,5,tied,23.005758772720583
 cleaned,slide45,abs,precision,sliding,1,tied,0.0
-cleaned,slide45,sd,precision,sliding,1,tied,0.0
+cleaned,slide45,sd,precision,sliding,1,full,0.0
 cleaned,slide45,bias+abs,both,sliding,1,full,0.0
 cleaned,cat4,bias,colour bias,category,2,diag,26.992517025585585
-cleaned,cat4,abs,precision,category,3,diag,54.027459741175335
+cleaned,cat4,abs,precision,category,3,diag,54.02745974118079
 cleaned,cat4,sd,precision,category,1,tied,0.0
-cleaned,cat4,bias+abs,both,category,6,tied,71.02618284431537
+cleaned,cat4,bias+abs,both,category,6,tied,71.02618284431264
 cleaned,cat8,bias,colour bias,category,2,diag,189.5608091687718
-cleaned,cat8,abs,precision,category,3,diag,102.19472140938888
-cleaned,cat8,sd,precision,category,3,spherical,98.90804204583037
-cleaned,cat8,bias+abs,both,category,2,tied,112.97853473035684
-cleaned,fourier3,bias,colour bias,fourier,4,spherical,1.9503033251694433
-cleaned,fourier3,abs,precision,fourier,4,spherical,70.79999404132832
-cleaned,fourier3,bias+abs,both,fourier,3,tied,56.05658366132684
+cleaned,cat8,abs,precision,category,3,diag,102.19472140939979
+cleaned,cat8,sd,precision,category,3,spherical,98.90804204583765
+cleaned,cat8,bias+abs,both,category,2,tied,112.9785347303523
+cleaned,fourier3,bias,colour bias,fourier,4,spherical,1.9503033251730812
+cleaned,fourier3,abs,precision,fourier,4,spherical,70.7999940413356
+cleaned,fourier3,bias+abs,both,fourier,3,tied,56.05658366132502

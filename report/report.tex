@@ -29,9 +29,9 @@ Searching for Groups in Colour Working Memory}
 When people pick a remembered colour on a colour wheel, their errors depend on the colour. We ask whether the 649 adults
 of the CAM-CAN working-memory task form groups that respond differently to specific colours. We compare 16{,}140
 clusterings (222 representations of the error curves, 8 methods, 2 to 6 clusters) and keep only those that survive five
-checks against noise. No grouping by colour bias survives: people change group when their own trials are resampled. The
+checks against noise. In these data no grouping by colour bias survives: people change group when their own trials are resampled. The
 only stable split has two clusters and separates better from worse overall memory. One number per person, the mean
-error, gives almost the same groups, and the clusters are a cut through a continuum. What the data do show is a pattern
+error, gives almost the same groups, and the clusters look like a cut through a continuum. What the data do show is a pattern
 that people share: answers are pulled towards four colours, by up to \ang{15} on average, and people differ in how
 strong this pull is.
 \end{abstract}
@@ -103,7 +103,8 @@ our own PAM.
 and the \emph{null gain}: the ASW minus the ASW of the same method on one Gaussian cloud with the same mean and
 covariance (3 samples). For each data version, aim and method we shortlist the 3 configurations with the best average rank on
 these scores and the self-rank. They need a positive null gain, at least 5\% of the people in each cluster and at most
-50\% noise. This leaves 117.
+50\% noise. This leaves 117. A good score here is not yet evidence for groups: stage~1 only removes unusable runs and
+chooses which ones get the slow checks.
 
 \textbf{Stage 2} keeps a configuration only if
 \begin{enumerate}
@@ -224,10 +225,10 @@ blocks are faint. Right: in a 2-D map the two clusters touch, with no gap betwee
 
 The winners beat the Gaussian cloud, but silhouettes are modest (ASW 0.36 raw, 0.23 cleaned), and the distances show one
 cloud without a gap (Fig.~\ref{fig:map}). HDBSCAN finds no
-dense groups in any of its 610 runs. For the sliding windows, where one Gaussian can model the correlated
+dense groups of at least 5\% of the people in any of its 610 runs. For the sliding windows, where one Gaussian can model the correlated
 errors, BIC prefers $K=1$ for all precision and combined features. For other bins BIC often prefers 3 to 5 components,
-which we read as a fit to skewed data, since these splits are not stable. So the two clusters are a repeatable cut
-through a continuum, not two types of people.
+which we read as a fit to skewed data, since these splits are not stable. So in these data the two
+clusters look like a repeatable cut through a continuum and not like two types of people.
 
 \subsection{What people share}
 
@@ -252,25 +253,37 @@ odd and even trials) and only weakly related to the overall error ($r=0.21$).
 
 \section{Discussion}
 Our answer to the question is mostly negative, and the checks are what make it useful. With a bootstrap over people
-alone, or with the best silhouette, we would have reported groups that are noise. With stability alone, we would have
+alone, or with the best silhouette, we would have reported groups that are mostly noise. With stability alone, we would have
 reported ``two types of people'', although one number per person explains them. We recommend both the trial check and the
 one-number baseline for any clustering of people who are each measured with few trials.
 
 \textbf{Limitations.} (1)~Our precision features contain the person's overall level, and this level decides the split. The
 gap between the two clusters is not equal for all colours (\ang{1}--\ang{11} on cleaned data). We did not cluster
-imprecision with the level removed, so we cannot rule out groups that are less precise only for certain colours. (2)~``No stable groups''
-does not mean that everyone has the same bias. With 224 trials per person, small or rare groups can stay hidden. (3)~The
+imprecision with the level removed, so we cannot rule out groups that are less precise only for certain colours. (2)~Finding no stable groups
+does not show that there are none. Our limit of 5\% (33 people) would miss rare groups. Red-green colour blindness, for
+example, affects about 8\% of men and 0.4\% of women of European descent~\cite{birch2012}, so about 4\% of a mixed
+sample. CAM-CAN participants are mostly healthy adults, so unusual patterns may be rare. If they only appear in people with
+bad memory, whom we did not cluster separately, there are even fewer people to find them in. (3)~The
 \ang{90} cut is crude, because a random answer is within \ang{90} half of the time. A mixture of memory and
 guesses~\cite{zhang2008} would separate them better. (4)~One Gaussian is an easy null model for skewed data. (5)~We
 have no age or other information about the people. Age would be the first thing to compare with the memory split.
+(6)~This is a memory task. Many differences between people come from memory and not from how they see colours, and other
+factors that affect working memory are not observed.
+
+\textbf{Next step.} The pipeline does not depend on this task. It can be reused on data from a colour \emph{perception}
+task, where memory should matter less. More trials per person would help most, because trial noise is
+what the colour-bias groups failed on.
 
 \section{Conclusion}
-We looked for groups of people with their own colour anisotropy and found none that are stable. The only stable clusters
+We looked for groups of people with their own colour anisotropy and found none that are stable in these data. The only stable clusters
 separate better from worse memory, and a single number does nearly the same. People share one pattern with four
 attractor colours and differ in how strongly they follow it. For this data, continuous measures of memory quality and
-pull strength describe people better than groups.
+pull strength describe people better than groups. Whether groups appear with a perception task, more trials or more
+unusual participants remains open, and the pipeline is ready to test it.
 
 \clearpage
+\twocolumn  % starts a clean page with full-height columns
+\raggedbottom
 \section*{Ethical risks}
 We did not identify an ethical risk in this project. We looked at who could be affected and what could go wrong for them.
 
@@ -303,8 +316,10 @@ We used Claude (Anthropic) through Claude Code on the final notebook and the rep
 (i) reviewed the notebook and corrected numbers in the text that no longer matched the outputs;
 (ii) added the one-number baseline, the comparison table with the odd/even check and the selection figure, and rewrote
 the colour-wheel figure;
-(iii) reran the notebook; and
-(iv) drafted this report and the ReadMe from its outputs.
+(iii) reran the notebook;
+(iv) drafted this report and the ReadMe from its outputs; and
+(v) after feedback from our supervisor, added docstrings and comments, fixed plot labels, and made the wording of the
+conclusions and limitations more careful.
 \todo{Say who checked the code, the numbers and the text, and how.} We are responsible for all content.
 
 \end{document}
