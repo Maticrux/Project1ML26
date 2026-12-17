@@ -11,6 +11,11 @@
 % TODO markers for the team: remove before submitting
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
+% allow three wide figures on one page together with text
+\setcounter{dbltopnumber}{3}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\textfraction}{0.04}
+
 \begin{document}
 
 \title{Same Colour Categories, Different Strength:\\
@@ -25,6 +30,7 @@ Searching for Anisotropy Groups in Colour Working Memory}
 \maketitle
 
 \begin{abstract}
+<<<<<<< Updated upstream
 When people remember a colour, their answer is pulled towards a few typical hues. We asked whether the 649 adults
 of the CAM-CAN colour working-memory task form \emph{groups} with different patterns of this anisotropy. We built
 16{,}140 clustering pipelines (222 representations of the error curves, 8 algorithms, 3 distances, $K=2$--6) and
@@ -36,6 +42,15 @@ a memory-vs-guess model we show why: everyone shares the same four attractor col
 \emph{continuously} in how strongly they are pulled towards them and, by about \ang{8}, in where each attractor
 sits. Per-person permutation tests show that almost every participant (93\%) has measurable anisotropy, stable over
 the session, but it varies continuously and forms no groups.
+=======
+When people pick a remembered colour on a colour wheel, their errors depend on the colour. We ask whether the 649 adults
+of the CAM-CAN working-memory task form groups that respond differently to specific colours. We compare 16{,}140
+clusterings (222 representations of the error curves, 8 methods, 2 to 6 clusters) and keep only those that survive five
+checks against noise. In these data no grouping by colour bias survives: people change group when their own trials are resampled. The
+only stable split has two clusters and separates better from worse overall memory. One number per person, the mean
+error, gives almost the same groups, and the clusters look like a cut through a continuum. On average, answers are pulled towards four colours, by up
+to \ang{15}, and people differ in how strong this pull is.
+>>>>>>> Stashed changes
 \end{abstract}
 
 \section{Introduction}
@@ -125,7 +140,19 @@ i.e.\ no clusters). A run is \emph{usable} if $K\ge2$, every cluster has $\ge5\%
 noise. Per data version, aim and method we shortlist the 3 usable runs with positive null gain that have the best
 mean percentile rank of null gain, ASW, separation and self-rank (117 configurations).
 
+<<<<<<< Updated upstream
 \textbf{Stage 2 (shortlist):} a configuration is kept only if it passes all five filters:
+=======
+\subsection{Selection in two stages}
+\textbf{Stage 1} scores all 16{,}140 runs by average silhouette width (ASW)~\cite{rousseeuw1987}, a separation index,
+and the \emph{null gain}: the ASW minus the ASW of the same method on one Gaussian cloud with the same mean and
+covariance (3 samples). For each data version, aim and method we shortlist the 3 configurations with the best average rank on
+these scores and the self-rank. They need a positive null gain, at least 5\% of the people in each cluster and at most
+50\% noise. This leaves 117. Stage~1 only removes unusable runs and
+chooses which ones get the slow checks; a good score is not yet evidence for groups.
+
+\textbf{Stage 2} keeps a configuration only if
+>>>>>>> Stashed changes
 \begin{enumerate}
 \item \emph{beats the null}: $p\le0.05$ against 99 Gaussian null datasets;
 \item \emph{clusterboot}~\cite{hennig2007}: Jaccard of the least stable cluster $\ge0.75$ over 50 bootstrap
@@ -211,6 +238,7 @@ usable (2\% and 29\% of runs) because they split off outliers; HDBSCAN never fin
 prefers 2--5 spherical or diagonal components, but $K=1$ where the full covariance can be fitted (sliding-window
 precision): the extra components only describe the skewed, correlated cloud.
 
+<<<<<<< Updated upstream
 Of the 117 shortlisted configurations, 24 pass all filters. All have $K=2$, all are precision or ``both'', and almost
 all are K-means or spectral clustering. No colour-bias configuration passes: all fail trial resampling (best mean
 ARI 0.46). Many with the highest ASW or null gain fail
@@ -240,6 +268,27 @@ colours are the same pattern. (2) \textbf{Position:} each attractor sits a few d
 different people (true SD \ang{7}--\ang{9}); for the strong attractors at \ang{230} and \ang{350} the reliability is
 0.49 and 0.55, and people selected as ``left'' or ``right'' on odd trials still differ by about \ang{16} on even
 trials. Shifts of different attractors are nearly uncorrelated ($|r|\le0.19$), so nobody is simply ``rotated''.
+=======
+\subsection{No stable groups by colour bias}
+Of the 117 configurations 24 pass: 13 for precision, 11 for both and \textbf{none of the 40 for colour bias}.
+Figure~\ref{fig:selection} shows why. 14 of the 40 bias clusterings pass the usual bootstrap over people, so this check
+alone would have suggested stable groups. But none passes the trial check (best ARI 0.46), and only 2 pass
+the check with nearby choices. So a person's group depends mostly on noise in their own trials.
+
+A higher score does not help: none of the 12 configurations with the largest null gain and none of the 10 with the largest
+ASW passes. They are mostly GMM or linkage splits that cut off a small group.
+
+\subsection{The split that passes is overall memory}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{winner_cleaned.pdf}
+\caption{The two clusters on cleaned data (precision, sliding windows, spectral clustering), in \ang{10} bins. The
+strip at the bottom shows the target colour. The worse-memory cluster (orange) has larger errors and guesses more for
+every colour, and both clusters have their peaks at about the same colours.}
+\label{fig:winner}
+\end{figure*}
+>>>>>>> Stashed changes
 
 Neither forms groups (Fig.~\ref{fig:aniso}C, D). None of the 168 anisotropy candidates passes all criteria; the usual
 failure is split-half replication. The closest (weighted Fourier fit, GMM, $K=2$) is stable (0.89), beats the null
@@ -250,6 +299,7 @@ One apparent structure was an artefact: unweighted GMMs on bias features beat th
 the 7\% weakest participants, whose near-random bias estimates give heavy tails (excess kurtosis up to 58); with
 weights the tails vanish (at most 1.0) and so does the effect.
 
+<<<<<<< Updated upstream
 \textbf{Individual anisotropy is real, mostly as amplitude.} In the per-person permutation test 93\% of participants
 have detectable colour-dependent bias and 78\% colour-dependent imprecision (after correction; 5\% expected by
 chance). For 43\% the bias is not just the group curve scaled: part of the shape is their own. In Fourier terms, the
@@ -283,6 +333,86 @@ circular likelihood would give less noisy individual estimates (future work).
 The 649 participants share the same colour categories. They differ continuously in memory quality, in how strongly
 they are pulled towards the categories, and in where exactly each category sits, but they do not form groups with
 distinct anisotropy patterns. The only reproducible clustering splits people by memory quality.
+=======
+What separates the groups is not a specific colour. The worse group is worse for every colour, and the curves have about the same shape
+(Fig.~\ref{fig:winner}). Two checks:
+\begin{itemize}
+\item \textbf{One number gives nearly the same groups.} If we cut people at one value of the mean $|\text{error}|$, with
+      the same group sizes, the ARI with the winner is 0.96 on raw and 0.83 on cleaned data.
+\item \textbf{The grid adds little} (Table~\ref{tab:steps}). For precision, the trial ARI goes from 0.70 to 0.72 on raw
+      and from 0.57 to 0.59 on cleaned data. The odd/even ARI gains a bit more (0.40 to 0.47, and 0.26 to 0.33).
+\end{itemize}
+
+\textbf{Cleaning changes what the split means.} The raw winner is close to a cut on the guess rate (ARI 0.83) and the
+cleaned winner is not (0.34). The two agree only moderately (0.46): raw data sort people by how often they
+forget, and cleaned data by how precisely they remember.
+
+\subsection{Two groups or a continuum?}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{winner_cleaned_map.pdf}
+\caption{Are the two clusters separate? Same clusters as in Fig.~\ref{fig:winner}. Left: silhouette width of each person (dashed:
+mean); values near 0 mean that a person is close to the border. Middle: all pairwise distances (dark = similar); the
+blocks are faint. Right: in a 2-D map the two clusters touch, with no gap between them.}
+\label{fig:map}
+\end{figure*}
+
+The winners beat the Gaussian cloud, but silhouettes are modest (ASW 0.36 raw, 0.23 cleaned), and the distances show one
+cloud without a gap (Fig.~\ref{fig:map}). HDBSCAN finds no
+dense groups of at least 5\% of the people in any of its 610 runs. If we allow groups of 10 people and turn its smoothing
+off, it finds a few small ones, and we cannot tell whether they are real. For the sliding windows, BIC prefers one
+component for all precision and combined features; for other bins it often prefers 3 to 5, but those splits are not stable.
+So in these data the two
+clusters look like a repeatable cut through a continuum and not like two types of people.
+
+\subsection{The average pattern}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{wheel.pdf}
+\caption{The average pattern (cleaned trials). Left: arrows go from each target colour to where answers land (median,
+Gaussian smoothing with SD \ang{10}). Right: the quarters with the strongest and weakest pull, chosen with odd trials and
+drawn with even trials.}
+\label{fig:wheel}
+\end{figure*}
+
+The pattern of the whole population is clear (Fig.~\ref{fig:wheel}). There are four attractors, at about \ang{60},
+\ang{148}, \ang{231} and \ang{349}, and the largest pull is \ang{15}. The mean $|\text{error}|$ goes from \ang{16} around
+yellow-brown to \ang{30} around blue-green.
+
+People differ in the \emph{strength} of the pull. We measure it as the slope of a person's bias curve on the population
+curve (8 bins). The strongest quarter is pulled by up to \ang{19} and the weakest by up to \ang{11}, in trials that were not used to choose
+them, towards nearly the same colours (at most \ang{12} apart). The strength is partly a stable trait ($r=0.36$ between
+odd and even trials) and only weakly related to the overall error ($r=0.21$).
+
+\section{Discussion}
+People differ in how strongly colours pull their answers, but we found no stable groups with their own colour pattern. With a bootstrap over people
+alone, or with the best silhouette, we would have reported groups that are mostly noise or only reflect memory. We recommend both the trial check and the
+one-number baseline for any clustering of people who are each measured with few trials.
+
+\textbf{Limitations.} (1)~The precision features contain the
+person's overall level, and this level decides the split. So our results do not cover groups that are less precise only for
+certain colours. (2)~Finding no stable groups
+does not show that there are none. Real groups can be a small part of the
+population. Red-green colour blindness, for example, affects about 8\% of men and 0.4\% of women of European
+descent~\cite{birch2012}, so about 4\% of a mixed sample or 27 people here, fewer than our limit of 33. CAM-CAN participants
+are mostly healthy adults, so unusual patterns may be rare. If they only appear in people with bad memory, there are even fewer
+people to find them in. (3)~The
+\ang{90} cut is crude, because a random answer is within \ang{90} half of the time. A mixture of memory and
+guesses~\cite{zhang2008} would separate them better. (4)~One Gaussian is an easy null model for skewed data. (5)~We
+have no age or other information about the people. Age would be the first thing to compare with the memory split.
+(6)~This is a memory task. Many differences come from memory and not from colour vision, and
+factors such as the number of distractors are not observed.
+
+\textbf{Next step.} The pipeline can be reused on data from a colour \emph{perception} task, where memory should matter
+less. More trials per person would help most, because trial noise is what the colour-bias groups failed on.
+
+\section{Conclusion}
+We found no stable groups of people with their own colour anisotropy in these data. The only split that passes our checks
+is better vs worse memory, and one number does nearly the same. People share four
+attractor colours and differ in how strongly they are pulled towards them. Whether groups appear with better data remains open, and the pipeline is ready to test it.
+>>>>>>> Stashed changes
 
 \clearpage
 \section*{Ethical risks}
@@ -313,6 +443,7 @@ against a demographic group; this would have to be done before any use beyond re
 \bibliography{references}
 
 \appendix[Use of AI tools]
+<<<<<<< Updated upstream
 \todo{Each team member adds how they used AI tools. Draft for the parts done with Claude:}
 We used Claude (Anthropic), through Claude Code, as a coding and writing assistant. It helped us
 (i) rewrite the explanations in our notebooks in simpler language;
@@ -323,5 +454,17 @@ clustering the colours) and the baseline tables, after we decided what to test;
 We checked every number in the report against the notebook outputs and reviewed all code and text. The research
 questions, the choice of methods and evaluation criteria, and the interpretation are ours, and we are responsible for
 all content.
+=======
+\todo{Each team member: check this text and add your own use of AI tools, also for the first version of the notebook.}
+We used Claude (Anthropic) through Claude Code on the final notebook and the report. It
+(i) reviewed the notebook and corrected numbers in the text that no longer matched the outputs;
+(ii) added the one-number baseline, the comparison table with the odd/even check and the selection figure, and rewrote
+the colour-wheel figure;
+(iii) reran the notebook;
+(iv) drafted this report and the ReadMe from its outputs; and
+(v) after feedback from our supervisor, added docstrings and comments, fixed plot labels, made the wording of the
+conclusions and limitations more careful, and reorganised the notebook.
+\todo{Say who checked the code, the numbers and the text, and how.} We are responsible for all content.
+>>>>>>> Stashed changes
 
 \end{document}
