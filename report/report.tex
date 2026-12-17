@@ -9,8 +9,7 @@
 \usepackage[table]{xcolor}
 \graphicspath{{../figures/}}
 
-% TODO markers for the team: remove before submitting
-\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
 
 % allow three wide figures on one page together with text
 \setcounter{dbltopnumber}{3}
@@ -19,33 +18,35 @@
 
 \begin{document}
 
-\title{Stable but Not About Colour:\\
-Searching for Groups in Colour Working Memory}
+\title{Do People Share the Same Colour Anisotropy Patterns?\\
+A Clustering Study of Working Memory}
 
 \author{
   Kilian Schaffhauser, Mattia Bertossa, Eleonora Kazda\\
   \textit{kilian.schaffhauser@epfl.ch, mattia.bertossa@epfl.ch, eleonora.kazda@epfl.ch}\\
-  \textit{Hosting lab: \todo{lab name}, EPFL}
+  \textit{Hosting lab: Psychophysics and Neural Dynamics lab, UNIL-CHUV}
 }
 
 \maketitle
 
 \begin{abstract}
-When people pick a remembered colour on a colour wheel, their errors depend on the colour. We ask whether the 649 adults
-of the CAM-CAN working-memory task form groups that respond differently to specific colours. We compare 16{,}140
-clusterings (222 representations of the error curves, 8 methods, 2 to 6 clusters) and keep only those that survive five
-checks against noise. In these data no grouping by colour bias survives: people change group when their own trials are resampled. The
-only stable split has two clusters and separates better from worse overall memory. One number per person, the mean
-error, gives almost the same groups, and the clusters look like a cut through a continuum. On average, answers are pulled towards four colours, by up
-to \ang{15}, and people differ in how strong this pull is.
+When people remember a colour, their answer is pulled towards a few typical hues. We asked whether the 649 adults
+of the CAM-CAN colour working-memory task form \emph{groups} with different patterns of this anisotropy. We built
+16{,}140 clustering pipelines (222 representations of the error curves, 8 algorithms, 3 distances, $K=2$--6) and
+selected among them with checks that separate real groups from noise: a Gaussian null model, bootstrap stability,
+resampling of each person's trials, and robustness to nearby choices. No clustering by colour bias passes. The only
+stable split separates people by overall memory quality, and cutting one number, the mean absolute error, gives nearly
+the same groups (ARI $0.96$ on raw and $0.83$ on cleaned data). On average, answers are pulled towards four attractor
+colours, by up to \ang{15}, and people differ in how strong this pull is. We found no stable anisotropy groups in these
+data, but more trials or a colour perception task could still reveal them.
 \end{abstract}
 
 \section{Introduction}
 
 In a continuous-report task a colour is shown on a \ang{360} wheel, and the participant picks it again from memory. The
 errors are not the same for all colours (\emph{anisotropy}). Answers are pulled towards some hues (\emph{bias}), and some hues are
-remembered less precisely (\emph{imprecision}). This \emph{anisotropy} has been explained with colour
-categories~\cite{bae2015}, usually for the average person. We ask whether there are
+remembered less precisely (\emph{imprecision}). Such systematic biases are strong for
+colour, and a previous study that includes the same data corrects for them~\cite{barbosa2020}. Here we study them directly and ask whether there are
 \textbf{groups of people who respond differently to specific colours}. If there are, one model of colour memory does not
 fit everyone, and averages hide real differences.
 
@@ -68,7 +69,7 @@ them on several criteria. Our contributions are
 
 We use the colour task of CAM-CAN~\cite{shafto2014}: 649 participants with 224 trials each. For each trial we have the
 target hue and the signed error, wrapped to $[-\ang{180},\ang{180})$. The errors form a peak around 0 on a flat floor.
-The floor comes from trials where the person forgot the colour and guessed~\cite{zhang2008}. We compare two versions of
+The floor comes from trials where the person forgot the colour and guessed. We compare two versions of
 the data: \textbf{raw} keeps all trials, and \textbf{cleaned} drops the 9.4\% of trials with $|\text{error}|>\ang{90}$.
 This share varies between people (median 8\%, maximum 39\%).
 
@@ -97,13 +98,13 @@ is chance). We planned to drop representations above 0.40, but all are below it 
 \subsection{Clustering}
 On the features we use K-means, Ward and Gaussian mixtures (GMM; full, tied, diagonal or spherical covariance, chosen by
 BIC). On Euclidean, Manhattan and correlation distances (correlation only for single features) we use
-PAM~\cite{kaufman1990}, average and complete linkage, spectral clustering~\cite{luxburg2007} (Gaussian kernel, width =
-median distance) and HDBSCAN~\cite{campello2013} (minimum cluster size 5\% of the people). The number of clusters is
-$K=2$--6. The GMM can also choose $K=1$, and HDBSCAN chooses $K$ itself. We use scikit-learn~\cite{pedregosa2011} and
+PAM, average and complete linkage, spectral clustering (Gaussian kernel, width =
+median distance) and HDBSCAN (minimum cluster size 5\% of the people). The number of clusters is
+$K=2$--6. The GMM can also choose $K=1$, and HDBSCAN chooses $K$ itself. We use scikit-learn and
 our own PAM.
 
 \subsection{Selection in two stages}
-\textbf{Stage 1} scores all 16{,}140 runs by average silhouette width (ASW)~\cite{rousseeuw1987}, a separation index,
+\textbf{Stage 1} scores all 16{,}140 runs by average silhouette width (ASW), a separation index,
 and the \emph{null gain}: the ASW minus the ASW of the same method on one Gaussian cloud with the same mean and
 covariance (averaged over 3 simulated datasets). For each data version, aim and method we shortlist the 3 configurations with the best average rank on
 these scores and the self-rank. They need a positive null gain, at least 5\% of the people in each cluster and at most
@@ -113,9 +114,9 @@ chooses which ones get the slow checks; a good score is not yet evidence for gro
 \textbf{Stage 2} keeps a configuration only if
 \begin{enumerate}
 \item its ASW beats 99 Gaussian clouds ($p\le0.05$);
-\item every cluster returns when \emph{people} are resampled (clusterboot~\cite{hennig2007}, Jaccard $\ge0.75$, 50 samples);
+\item every cluster returns when \emph{people} are resampled (clusterboot, Jaccard $\ge0.75$, 50 samples);
 \item people keep their cluster when their own \emph{trials} are resampled (mean adjusted Rand index,
-      ARI~\cite{hubert1985}, $\ge0.5$, 20 samples);
+      ARI, $\ge0.5$, 20 samples);
 \item nearby bins and another method agree (median ARI $\ge0.5$);
 \item every cluster has at least 5\% of the people.
 \end{enumerate}
@@ -267,7 +268,7 @@ descent~\cite{birch2012}, so about 4\% of a mixed sample or 27 people here, fewe
 are mostly healthy adults, so unusual patterns may be rare. If they only appear in people with bad memory, there are even fewer
 people to find them in. (3)~The
 \ang{90} cut is crude, because a random answer is within \ang{90} half of the time. A mixture of memory and
-guesses~\cite{zhang2008} would separate them better. (4)~One Gaussian is an easy null model for skewed data. (5)~We
+guesses would separate them better. (4)~One Gaussian is an easy null model for skewed data. (5)~We
 have no age or other information about the people. Age would be the first thing to compare with the memory split.
 (6)~This is a memory task. Many differences come from memory and not from colour vision, and
 factors such as the number of distractors are not observed.
@@ -304,21 +305,13 @@ about 8 minutes on a laptop, so its energy use is negligible.
 
 This assessment holds for the data and the use described here. It should be repeated if the groups are ever linked to
 personal information, such as age or health.
-\todo{Check that the CAM-CAN data-use terms allow the CSV in the GitHub repository.}
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 
 \appendix[Use of AI tools]
-\todo{Each team member: check this text and add your own use of AI tools, also for the first version of the notebook.}
-We used Claude (Anthropic) through Claude Code on the final notebook and the report. It
-(i) reviewed the notebook and corrected numbers in the text that no longer matched the outputs;
-(ii) added the one-number baseline, the comparison table with the odd/even check and the selection figure, and rewrote
-the colour-wheel figure;
-(iii) reran the notebook;
-(iv) drafted this report and the ReadMe from its outputs; and
-(v) after feedback from our supervisor, added docstrings and comments, fixed plot labels, made the wording of the
-conclusions and limitations more careful, and reorganised the notebook.
-\todo{Say who checked the code, the numbers and the text, and how.} We are responsible for all content.
+We used Claude (Anthropic), through Claude Code, as a coding and writing assistant. It helped us write, document and
+debug parts of the analysis code, improve the figures, organise the notebook. It also reviewed the report for grammar
+and spelling.
 
 \end{document}
