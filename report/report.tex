@@ -105,9 +105,9 @@ our own PAM.
 \subsection{Selection in two stages}
 \textbf{Stage 1} scores all 16{,}140 runs by average silhouette width (ASW)~\cite{rousseeuw1987}, a separation index,
 and the \emph{null gain}: the ASW minus the ASW of the same method on one Gaussian cloud with the same mean and
-covariance (3 samples). For each data version, aim and method we shortlist the 3 configurations with the best average rank on
+covariance (averaged over 3 simulated datasets). For each data version, aim and method we shortlist the 3 configurations with the best average rank on
 these scores and the self-rank. They need a positive null gain, at least 5\% of the people in each cluster and at most
-50\% noise. This leaves 117. Stage~1 only removes unusable runs and
+50\% noise. This leaves 117 clusterings. Stage~1 only removes unusable runs and
 chooses which ones get the slow checks; a good score is not yet evidence for groups.
 
 \textbf{Stage 2} keeps a configuration only if
@@ -176,7 +176,7 @@ resampling people (right of the vertical line), but none survives resampling tri
 \label{fig:selection}
 \end{figure}
 
-\subsection{No stable groups by colour bias}
+\subsection{No stable groups by anisotropy pattern}
 Of the 117 configurations 24 pass: 13 for precision, 11 for both and \textbf{none of the 40 for colour bias}.
 Figure~\ref{fig:selection} shows why. 14 of the 40 bias clusterings pass the usual bootstrap over people, so this check
 alone would have suggested stable groups. But none passes the trial check (best ARI 0.46), and only 2 pass
@@ -214,7 +214,7 @@ What separates the groups is not a specific colour. The worse group is worse for
 cleaned winner is not (0.34). The two agree only moderately (0.46): raw data sort people by how often they
 forget, and cleaned data by how precisely they remember.
 
-\subsection{Two groups or a continuum?}
+\subsection{Two groups or one cluster?}
 
 \begin{figure*}[t]
 \centering
